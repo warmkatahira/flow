@@ -52,6 +52,25 @@ html[data-sidebar-moving] .sidebar-wave {
 }
 
 /*
+ * ダッシュボードのグループの枠。⋯ のメニューが枠の下で切れないよう overflow: hidden は使わず、
+ * 角は見えている最初のグループの見出しと、見えている最後のグループの中身に付ける（x-show で隠したものは除く）
+ */
+.dashboard-groups > section:not([style*='display: none']):not(section:not([style*='display: none']) ~ section) > button {
+    border-top-left-radius: 11px;
+    border-top-right-radius: 11px;
+}
+
+.dashboard-groups > section:not([style*='display: none']):not(:has(~ section:not([style*='display: none']))) .dashboard-group-body {
+    border-bottom-left-radius: 11px;
+    border-bottom-right-radius: 11px;
+}
+
+/* カードはそれぞれ isolate なので、後ろのカードがメニューの上に描かれる。メニューを開いている間だけ前に出す */
+.project-card:has([aria-expanded='true']) {
+    z-index: 30;
+}
+
+/*
  * ダッシュボードのプロジェクトカード。ホバー（キーボードで選んだとき）に下から水が満ち、水面の波が流れる。
  * カードは isolate にしてあるので、-z-10 の層は白い地の上・中身の下に描かれる
  */

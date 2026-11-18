@@ -136,7 +136,7 @@
                     グループどうしは隙間なく積む。見出しのバーが区切りになる。
                     カードはドラッグで別のグループ（グループなしを含む）へ動かせる。グループがないときは動かす先がないので付けない
                 --}}
-                <div class="overflow-hidden rounded-xl border border-slate-200" x-show="hitCount > 0">
+                <div class="dashboard-groups rounded-xl border border-slate-200" x-show="hitCount > 0">
                     @foreach ($sections as $groupName => $groupProjects)
                         @php($groupId = $groupName === '' ? null : $groupIds[$groupName])
                         {{--
@@ -215,7 +215,7 @@
 
                             {{-- x-collapse は高さを 0 まで畳むので、余白は内側の要素に持たせる --}}
                             <div x-show="open || normalized() !== ''" x-collapse.duration.300ms>
-                                <div class="bg-slate-50 px-4 py-4">
+                                <div class="dashboard-group-body bg-slate-50 px-4 py-4">
                                     {{-- 空のグループにも落とせるよう、入れ物はいつも置いておく（案内はその中に置き、ドラッグの対象にはしない） --}}
                                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
                                          data-group-id="{{ $groupId ?? '' }}"
