@@ -43,6 +43,16 @@ class MyTaskController extends Controller
 
         return view('tasks.index', [
             'tasks' => $tasks,
+            // 文字・ステータス・締切日の絞り込みは画面の中で行うので、行ごとの条件を渡す（resources/js/app.js の myTaskFilter）
+            'filterRows' => $tasks->map(fn (Task $task) => [
+                'text' => mb_strtolower($task->title.' '.$task->project->name),
+                'status' => $task->status->value,
+                'due' => $task->ended_on?->format('Y-m-d') ?? '',
+            ])->values(),
+            // 「未完了」のときは完了・中止の行がないので、ステータスの選択肢にも出さない
+            'statusOptions' => collect(TaskStatus::cases())
+                ->reject(fn (TaskStatus $status) => ! $showAll && in_array($status->value, self::closedStatuses(), true))
+                ->values(),
             'showAll' => $showAll,
             'openCount' => $openCount,
             'allCount' => $allCount,

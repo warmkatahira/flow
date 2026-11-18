@@ -792,6 +792,98 @@ Alpine.data('dueChip', (due, classes) => ({
     },
 }));
 
+/**
+ * 選んだ締切日の範囲の一覧（ボードとタスク一覧の絞り込みで共通）
+ *
+ * [から, まで] で、空なら上限・下限なし。日付が未入力のカスタムは含めない。
+ */
+const dueRangesFor = (dues, customFrom, customTo) => {
+    const today = new Date();
+    const monday = daysFrom(today, -((today.getDay() + 6) % 7));
+
+    const ranges = {
+        past: ['', ymd(daysFrom(today, -1))],
+        today: [ymd(today), ymd(today)],
+        tomorrow: [ymd(daysFrom(today, 1)), ymd(daysFrom(today, 1))],
+        week: [ymd(monday), ymd(daysFrom(monday, 6))],
+        nextWeek: [ymd(daysFrom(monday, 7)), ymd(daysFrom(monday, 13))],
+        next14: [ymd(today), ymd(daysFrom(today, 14))],
+        custom: [customFrom, customTo],
+    };
+
+    return dues.map((due) => ranges[due]).filter(([from, to]) => from || to);
+};
+
+/** 終了日が範囲のどれかに入っているか。範囲を選んでいなければ全部通す */
+const dueMatches = (due, ranges) => ranges.length === 0
+    || (Boolean(due) && ranges.some(([from, to]) => (! from || due >= from) && (! to || due <= to)));
+
+/**
+ * タスク一覧の絞り込み（resources/views/tasks/index.blade.php）
+ *
+ * 文字・ステータス・締切日で、画面の中の行を隠すだけ。条件はブラウザのタブを閉じるまで覚えておく。
+ * rows は行ごとの { text, status, due }（件数を数えるのに使う）。statusOptions はいま選べるステータス
+ * （「すべて」で選んだ完了・中止は「未完了」では外せなくなるので、覚えていても外す）。
+ */
+Alpine.data('myTaskFilter', (rows, statusOptions) => ({
+    key: 'flow.filter.my-tasks',
+    rows,
+    query: '',
+    statuses: [],
+    dues: [],
+    from: '',
+    to: '',
+    menuOpen: false,
+
+    init() {
+        try {
+            const { statuses = [], dues = [], from = '', to = '' } = JSON.parse(sessionStorage.getItem(this.key) ?? '{}');
+
+            Object.assign(this, { statuses: statuses.filter((status) => statusOptions.includes(status)), dues, from, to });
+        } catch {
+            // 覚えていなければ絞り込みなし
+        }
+    },
+
+    get count() {
+        return this.statuses.length + this.dues.length;
+    },
+
+    get hitCount() {
+        const ranges = this.ranges();
+
+        return this.rows.filter((row) => this.matches(row, ranges)).length;
+    },
+
+    ranges() {
+        return dueRangesFor(this.dues, this.from, this.to);
+    },
+
+    matches({ text, status, due }, ranges = this.ranges()) {
+        return text.includes(this.query.trim().toLowerCase())
+            && (this.statuses.length === 0 || this.statuses.includes(status))
+            && dueMatches(due, ranges);
+    },
+
+    changed() {
+        const { statuses, dues, from, to } = this;
+
+        remember(sessionStorage, this.key, JSON.stringify({ statuses, dues, from, to }));
+    },
+
+    toggle(field, value) {
+        this[field] = this[field].includes(value)
+            ? this[field].filter((current) => current !== value)
+            : [...this[field], value];
+        this.changed();
+    },
+
+    clear() {
+        Object.assign(this, { statuses: [], dues: [], from: '', to: '' });
+        this.changed();
+    },
+}));
+
 Alpine.store('boardFilter', {
     key: null,
     me: null,
@@ -862,22 +954,8 @@ Alpine.store('boardFilter', {
     },
 
 
-    /** 選んだ締切日の範囲の一覧。[から, まで] で、空なら上限・下限なし。日付が未入力のカスタムは含めない */
     dueRanges() {
-        const today = new Date();
-        const monday = daysFrom(today, -((today.getDay() + 6) % 7));
-
-        const ranges = {
-            past: ['', ymd(daysFrom(today, -1))],
-            today: [ymd(today), ymd(today)],
-            tomorrow: [ymd(daysFrom(today, 1)), ymd(daysFrom(today, 1))],
-            week: [ymd(monday), ymd(daysFrom(monday, 6))],
-            nextWeek: [ymd(daysFrom(monday, 7)), ymd(daysFrom(monday, 13))],
-            next14: [ymd(today), ymd(daysFrom(today, 14))],
-            custom: [this.from, this.to],
-        };
-
-        return this.dues.map((due) => ranges[due]).filter(([from, to]) => from || to);
+        return dueRangesFor(this.dues, this.from, this.to);
     },
 
     matches(card, ranges) {
@@ -909,8 +987,7 @@ Alpine.store('boardFilter', {
             return false;
         }
 
-        return ranges.length === 0
-            || (Boolean(due) && ranges.some(([from, to]) => (! from || due >= from) && (! to || due <= to)));
+        return dueMatches(due, ranges);
     },
 
     apply() {

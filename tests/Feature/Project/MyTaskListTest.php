@@ -108,6 +108,34 @@ class MyTaskListTest extends TestCase
             ->assertDontSee('外れたプロジェクトのタスク');
     }
 
+    public function test_ステータスと締切日で絞り込めるよう行ごとの条件を渡す(): void
+    {
+        $user = User::factory()->create();
+        $project = $this->projectOf($user);
+        $this->task($project, $user, '締切あり', [$user], TaskStatus::Doing, '2026-11-20');
+        $this->task($project, $user, '締切なし', [$user]);
+
+        $response = $this->actingAs($user)->get(route('my-tasks.index'))->assertOk()->assertSee('締切日');
+
+        // 絞り込みは画面の中で行うので、行ごとのステータスと終了日を渡しておく（並びは終了日の近い順）
+        $this->assertSame([
+            ['text' => '締切あり プロジェクト', 'status' => 'doing', 'due' => '2026-11-20'],
+            ['text' => '締切なし プロジェクト', 'status' => 'todo', 'due' => ''],
+        ], $response->viewData('filterRows')->all());
+    }
+
+    public function test_未完了のときは完了と中止をステータスの選択肢に出さない(): void
+    {
+        $user = User::factory()->create();
+        $this->task($this->projectOf($user), $user, 'タスク', [$user]);
+
+        $options = fn (array $query) => $this->actingAs($user)->get(route('my-tasks.index', $query))
+            ->viewData('statusOptions')->all();
+
+        $this->assertSame([TaskStatus::Todo, TaskStatus::Doing, TaskStatus::OnHold], $options([]));
+        $this->assertSame(TaskStatus::cases(), $options(['show' => 'all']));
+    }
+
     public function test_完了と中止は既定では出さずすべてで出す(): void
     {
         $me = User::factory()->create();
