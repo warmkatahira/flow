@@ -22,7 +22,7 @@
 
     <div x-show="menuOpen" x-cloak x-ref="panel" role="menu"
          class="fixed z-50 w-52 cursor-default rounded-xl bg-white py-2 shadow-xl ring-1 ring-slate-200">
-        <p class="px-4 py-1.5 text-sm font-bold text-slate-500">{{ $title }}</p>
+        <p class="px-4 py-1.5 text-sm text-slate-500">{{ $title }}</p>
         {{ $slot }}
     </div>
 </div>

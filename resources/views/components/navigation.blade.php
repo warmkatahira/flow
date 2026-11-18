@@ -89,7 +89,7 @@
                     <div x-show="menuOpen" x-cloak x-transition
                          class="fixed inset-x-4 top-16 z-50 overflow-hidden rounded-xl bg-white shadow-xl ring-1 ring-slate-200 sm:absolute sm:inset-x-auto sm:left-0 sm:top-12 sm:w-[36rem]">
                         <div class="flex items-center justify-between border-b border-slate-100 px-4 py-2.5">
-                            <p class="text-sm font-bold text-slate-700">すべてのメニュー</p>
+                            <p class="text-sm text-slate-700">すべてのメニュー</p>
                             <button type="button" @click="menuOpen = false" aria-label="閉じる"
                                     class="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">
                                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -101,7 +101,7 @@
                         <div class="max-h-[70vh] space-y-4 overflow-y-auto p-4 [scrollbar-width:thin]">
                             @foreach ($menuGroups as $group)
                                 <section>
-                                    <h2 class="mb-2 text-xs font-bold text-slate-400">{{ $group['label'] }}</h2>
+                                    <h2 class="mb-2 text-xs text-slate-400">{{ $group['label'] }}</h2>
                                     <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
                                         @foreach ($group['items'] as $item)
                                             @php($current = request()->routeIs($item['active']))

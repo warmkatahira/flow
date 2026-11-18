@@ -1,6 +1,6 @@
 <x-layouts.app title="グループ編集">
     <x-slot:header>
-        <h1 class="text-lg font-bold text-slate-800">グループ編集</h1>
+        <h1 class="text-lg text-slate-800">グループ編集</h1>
     </x-slot:header>
 
     <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

@@ -67,7 +67,7 @@
                     <input autocomplete="off" type="text" name="title" x-ref="title" required maxlength="255" placeholder="タスク名"
                            class="block w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 focus:outline-none">
                     <div class="flex items-center gap-2">
-                        <button type="submit" class="rounded-lg bg-sky-600 px-3 py-1 text-xs font-semibold text-white hover:bg-sky-700">追加</button>
+                        <button type="submit" class="rounded-lg bg-sky-600 px-3 py-1 text-xs text-white hover:bg-sky-700">追加</button>
                         <button type="button" @click="adding = false" class="text-xs text-slate-600 hover:text-slate-900">やめる</button>
                     </div>
                 </form>
@@ -184,7 +184,7 @@
             <x-list-color-picker pale />
 
             <div class="flex items-center gap-2">
-                <button type="submit" class="rounded-lg bg-sky-600 px-3 py-1 text-xs font-semibold text-white hover:bg-sky-700">追加</button>
+                <button type="submit" class="rounded-lg bg-sky-600 px-3 py-1 text-xs text-white hover:bg-sky-700">追加</button>
                 <button type="button" @click="adding = false" class="text-xs text-slate-600 hover:text-slate-900">やめる</button>
             </div>
         </form>

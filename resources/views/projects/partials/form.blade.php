@@ -32,7 +32,7 @@
 
         <div class="flex-1">
             <input autocomplete="off" id="icon" name="icon" type="file" accept="image/jpeg,image/png,image/webp" x-ref="input" @change="open($event.target.files)"
-                   class="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-sky-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-sky-700 hover:file:bg-sky-100">
+                   class="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-sky-50 file:px-4 file:py-2 file:text-sm file: file:text-sky-700 hover:file:bg-sky-100">
             <p class="mt-1 text-xs text-slate-500">
                 JPEG / PNG / WebP。選んだあとに表示する範囲を調整できます。未設定のときはプロジェクト名の頭文字を表示します。
             </p>

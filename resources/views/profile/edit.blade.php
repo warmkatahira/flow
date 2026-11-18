@@ -1,11 +1,11 @@
 <x-layouts.app title="プロフィール">
     <x-slot:header>
-        <h1 class="text-lg font-bold text-slate-800">プロフィール</h1>
+        <h1 class="text-lg text-slate-800">プロフィール</h1>
     </x-slot:header>
 
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div class="rounded-xl bg-white px-6 py-6 shadow-sm">
-            <h2 class="text-sm font-bold text-slate-700">アイコン画像</h2>
+            <h2 class="text-sm text-slate-700">アイコン画像</h2>
 
             {{--
                 選ぶか枠にドロップすると表示エリアを決めるポップアップが開き、切り抜いた画像だけを保存する
@@ -70,7 +70,7 @@
         </div>
 
         <div class="rounded-xl bg-white px-6 py-6 shadow-sm">
-            <h2 class="text-sm font-bold text-slate-700">アカウント</h2>
+            <h2 class="text-sm text-slate-700">アカウント</h2>
 
             <dl class="mt-4 space-y-3 text-sm">
                 <div>
@@ -88,7 +88,7 @@
             </dl>
 
             <a href="{{ route('password.edit') }}"
-               class="mt-5 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+               class="mt-5 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 transition hover:bg-slate-50">
                 パスワードを変更
             </a>
         </div>

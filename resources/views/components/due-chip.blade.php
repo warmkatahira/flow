@@ -12,7 +12,7 @@
               soon: 'bg-yellow-100 text-yellow-800',
           })"
           x-show="tone" x-cloak :class="classes[tone]" data-due-chip
-          class="mt-1.5 inline-flex max-w-full items-center gap-0.5 rounded-full py-px pl-1 pr-1.5 text-[11px] font-semibold leading-4">
+          class="mt-1.5 inline-flex max-w-full items-center gap-0.5 rounded-full py-px pl-1 pr-1.5 text-[11px] leading-4">
         <svg class="h-3 w-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z" />
         </svg>

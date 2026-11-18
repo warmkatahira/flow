@@ -4,13 +4,13 @@
          class="mb-4 rounded-xl bg-amber-50 px-5 py-4 ring-1 ring-amber-200">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="text-sm font-bold text-amber-800">発行したパスワード</h2>
+                <h2 class="text-sm text-amber-800">発行したパスワード</h2>
                 <p class="mt-1 text-xs text-amber-700">
                     この画面を離れると二度と表示できません。本人に伝えてください。初回ログイン時に変更が必要です。
                 </p>
             </div>
             <button type="button" @click="download()"
-                    class="shrink-0 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700">
+                    class="shrink-0 rounded-lg bg-amber-600 px-3 py-1.5 text-xs text-white hover:bg-amber-700">
                 CSV でダウンロード
             </button>
         </div>

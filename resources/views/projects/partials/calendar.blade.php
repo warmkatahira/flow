@@ -13,7 +13,7 @@
     <script type="application/json" x-ref="data" data-live-calendar>@json($calendarTasks)</script>
 
     <div class="flex shrink-0 flex-wrap items-center gap-3 pb-3">
-        <h2 class="min-w-32 text-lg font-bold text-slate-800" x-text="label" aria-live="polite"></h2>
+        <h2 class="min-w-32 text-lg text-slate-800" x-text="label" aria-live="polite"></h2>
 
         <div class="flex items-center gap-1">
             <button type="button" @click="shift(-1)" aria-label="前の月"
@@ -40,7 +40,7 @@
         </div>
 
         <p x-show="! resizing" class="ml-auto text-xs text-slate-400">開始日か終了日を入れたタスクだけを出します。帯の端で期間を、帯そのもので日をずらせます</p>
-        <p x-show="resizing" x-cloak class="ml-auto text-xs font-semibold text-sky-600"
+        <p x-show="resizing" x-cloak class="ml-auto text-xs text-sky-600"
            x-text="view === 'timeline' ? '左右の端に寄せると、スクロールして前後の月へ動かせます' : '上下の端に寄せると、スクロールして前後の月へ動かせます'"></p>
     </div>
 
@@ -113,7 +113,7 @@
                         <div class="flex h-6 border-b border-slate-100">
                             <template x-for="month in months" :key="month.key">
                                 <div class="shrink-0 border-l border-slate-200" :style="{ width: `${month.days * dayWidth}px` }">
-                                    <span class="sticky inline-block whitespace-nowrap px-2 text-xs font-semibold leading-6 text-slate-600"
+                                    <span class="sticky inline-block whitespace-nowrap px-2 text-xs leading-6 text-slate-600"
                                           :style="{ left: `${nameWidth}px` }" x-text="month.label"></span>
                                 </div>
                             </template>
@@ -147,7 +147,7 @@
                     <div class="relative flex h-8 items-center border-b border-slate-100">
                         <template x-if="row.list">
                             {{-- 行の区切り線の上も覆う（今日の線が区切り線のところで透けないように） --}}
-                            <div class="sticky left-0 z-10 flex h-full shrink-0 items-center gap-2 border-r border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-600 shadow-[0_1px_0_var(--color-slate-100)]"
+                            <div class="sticky left-0 z-10 flex h-full shrink-0 items-center gap-2 border-r border-slate-200 bg-slate-50 px-3 text-xs text-slate-600 shadow-[0_1px_0_var(--color-slate-100)]"
                                  :style="{ width: `${nameWidth}px` }">
                                 <span class="h-2.5 w-2.5 shrink-0 rounded-full" :style="{ backgroundColor: row.list.color }"></span>
                                 <span class="truncate" x-text="row.list.name"></span>

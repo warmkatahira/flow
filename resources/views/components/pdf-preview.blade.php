@@ -20,7 +20,7 @@
             class="m-auto h-[90vh] w-[min(64rem,95vw)] max-w-none overflow-hidden rounded-xl bg-white p-0 shadow-2xl backdrop:bg-slate-900/60">
         <div class="flex h-full flex-col">
             <div class="flex items-center gap-3 border-b border-slate-200 px-4 py-2.5">
-                <p class="min-w-0 flex-1 truncate text-sm font-semibold text-slate-700">{{ $attachment->name }}</p>
+                <p class="min-w-0 flex-1 truncate text-sm text-slate-700">{{ $attachment->name }}</p>
                 <a href="{{ $downloadUrl }}"
                    class="shrink-0 rounded-lg px-2.5 py-1 text-xs text-slate-600 transition hover:bg-slate-100">ダウンロード</a>
                 <a href="{{ $url }}" target="_blank" rel="noopener"

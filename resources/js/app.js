@@ -1376,7 +1376,7 @@ Alpine.data('taskCalendar', (projectId) => {
             return NAME_WIDTH + (dayNumber(today) - dayNumber(ymd(this.from))) * DAY_WIDTH;
         },
 
-        /** カレンダーの日付は「11/12」のように月も出す（月の境目が分かるよう、1日は太字にする。dayClass） */
+        /** カレンダーの日付は「11/12」のように月も出す（月の境目は、1か月おきに地の色を変えて分かるようにしている） */
         dayLabel(day) {
             return `${day.month}/${day.number}`;
         },
@@ -1387,12 +1387,12 @@ Alpine.data('taskCalendar', (projectId) => {
 
         dayClass(day) {
             if (day.date === today) {
-                return 'bg-sky-500 font-bold text-white';
+                return 'bg-sky-500 text-white';
             }
 
             const color = { 0: 'text-rose-500', 6: 'text-sky-600' }[day.weekday] ?? 'text-slate-600';
 
-            return day.number === 1 ? `${color} font-bold` : color;
+            return color;
         },
 
         /**

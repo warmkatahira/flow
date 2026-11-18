@@ -8,7 +8,7 @@
 
     @if ($archivedLists->isNotEmpty())
         <div class="overflow-hidden rounded-xl bg-white shadow-sm">
-            <h2 class="border-b border-slate-100 px-5 py-4 text-sm font-bold text-slate-700">
+            <h2 class="border-b border-slate-100 px-5 py-4 text-sm text-slate-700">
                 リスト（{{ $archivedLists->count() }}件）
             </h2>
             <ul class="divide-y divide-slate-100">
@@ -23,13 +23,13 @@
                         @unless ($project->isArchived())
                             <form autocomplete="off" method="POST" action="{{ route('lists.unarchive', $list) }}">
                                 @csrf
-                                <button type="submit" class="text-xs font-semibold text-sky-700 hover:text-sky-900">元に戻す</button>
+                                <button type="submit" class="text-xs text-sky-700 hover:text-sky-900">元に戻す</button>
                             </form>
                             <form autocomplete="off" method="POST" action="{{ route('lists.destroy', $list) }}"
                                   onsubmit="return confirm(@js($list->name.' を完全に削除します。中のタスクもすべて消え、元に戻せません。よろしいですか？'));">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-xs font-semibold text-rose-600 hover:text-rose-800">完全に削除</button>
+                                <button type="submit" class="text-xs text-rose-600 hover:text-rose-800">完全に削除</button>
                             </form>
                         @endunless
                     </li>
@@ -40,7 +40,7 @@
 
     @if ($archivedTasks->isNotEmpty())
         <div class="overflow-hidden rounded-xl bg-white shadow-sm">
-            <h2 class="border-b border-slate-100 px-5 py-4 text-sm font-bold text-slate-700">
+            <h2 class="border-b border-slate-100 px-5 py-4 text-sm text-slate-700">
                 タスク（{{ $archivedTasks->count() }}件）
             </h2>
             <ul class="divide-y divide-slate-100">
@@ -56,13 +56,13 @@
                         @unless ($project->isArchived())
                             <form autocomplete="off" method="POST" action="{{ route('tasks.unarchive', $task) }}">
                                 @csrf
-                                <button type="submit" class="text-xs font-semibold text-sky-700 hover:text-sky-900">元に戻す</button>
+                                <button type="submit" class="text-xs text-sky-700 hover:text-sky-900">元に戻す</button>
                             </form>
                             <form autocomplete="off" method="POST" action="{{ route('tasks.destroy', $task) }}"
                                   onsubmit="return confirm(@js('#'.$task->number.' を完全に削除します。元に戻せません。よろしいですか？'));">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-xs font-semibold text-rose-600 hover:text-rose-800">完全に削除</button>
+                                <button type="submit" class="text-xs text-rose-600 hover:text-rose-800">完全に削除</button>
                             </form>
                         @endunless
                     </li>

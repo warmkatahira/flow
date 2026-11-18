@@ -10,7 +10,7 @@
                     <p class="mt-1 text-sm text-slate-500">決まった日の朝 6:00 に、ひな形からタスクを作ってボードに入れます。</p>
                 </div>
                 <a href="{{ route('recurring-tasks.create', $project) }}"
-                   class="inline-flex items-center gap-1 rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700">
+                   class="inline-flex items-center gap-1 rounded-lg bg-sky-600 px-4 py-2 text-sm text-white transition hover:bg-sky-700">
                     ＋ 定期タスクを作る
                 </a>
             </div>

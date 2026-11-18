@@ -1,6 +1,6 @@
 <x-layouts.app title="パスワード変更">
     <x-slot:header>
-        <h1 class="text-lg font-bold text-slate-800">パスワード変更</h1>
+        <h1 class="text-lg text-slate-800">パスワード変更</h1>
     </x-slot:header>
 
     <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">

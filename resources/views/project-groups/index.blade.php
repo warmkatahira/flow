@@ -1,9 +1,9 @@
 <x-layouts.app title="グループ管理">
     <x-slot:header>
         <div class="flex items-center justify-between">
-            <h1 class="text-lg font-bold text-slate-800">グループ管理</h1>
+            <h1 class="text-lg text-slate-800">グループ管理</h1>
             <a href="{{ route('project-groups.create') }}"
-               class="inline-flex items-center justify-center rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700">
+               class="inline-flex items-center justify-center rounded-lg bg-sky-600 px-4 py-2 text-sm text-white transition hover:bg-sky-700">
                 グループを作成
             </a>
         </div>

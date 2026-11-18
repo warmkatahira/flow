@@ -4,7 +4,7 @@
 --}}
 <x-layouts.app title="タスク一覧">
     <x-slot:header>
-        <h1 class="text-lg font-bold text-slate-800">タスク一覧</h1>
+        <h1 class="text-lg text-slate-800">タスク一覧</h1>
     </x-slot:header>
 
     <div x-data="{ query: '' }" class="px-4 sm:px-6 lg:px-8 py-8">
@@ -44,11 +44,11 @@
                 <table class="w-full table-fixed text-sm">
                     <thead class="border-b border-slate-100 bg-slate-50 text-left text-xs text-slate-500">
                         <tr>
-                            <th class="px-4 py-2.5 font-semibold">タスク</th>
-                            <th class="hidden w-1/4 px-4 py-2.5 font-semibold md:table-cell">プロジェクト</th>
-                            <th class="hidden w-36 px-4 py-2.5 font-semibold lg:table-cell">リスト</th>
-                            <th class="w-24 px-4 py-2.5 font-semibold">ステータス</th>
-                            <th class="hidden w-36 px-4 py-2.5 font-semibold sm:table-cell">期間</th>
+                            <th class="px-4 py-2.5">タスク</th>
+                            <th class="hidden w-1/4 px-4 py-2.5 md:table-cell">プロジェクト</th>
+                            <th class="hidden w-36 px-4 py-2.5 lg:table-cell">リスト</th>
+                            <th class="w-24 px-4 py-2.5">ステータス</th>
+                            <th class="hidden w-36 px-4 py-2.5 sm:table-cell">期間</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">

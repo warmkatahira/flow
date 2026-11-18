@@ -14,7 +14,7 @@
          {{ $attributes->merge(['class' => "shrink-0 rounded-full object-cover {$sizeClass}"]) }}>
 @else
     {{-- アイコン未設定のときは名前の頭文字 --}}
-    <span {{ $attributes->merge(['class' => "inline-flex shrink-0 items-center justify-center rounded-full bg-sky-600 font-bold text-white {$sizeClass}"]) }}
+    <span {{ $attributes->merge(['class' => "inline-flex shrink-0 items-center justify-center rounded-full bg-sky-600 text-white {$sizeClass}"]) }}
           aria-hidden="true">
         {{ mb_substr($user->name, 0, 1) }}
     </span>

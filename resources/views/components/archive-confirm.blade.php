@@ -28,11 +28,11 @@
 
             <div class="mt-10 flex justify-center gap-6">
                 <button type="button" @click="$refs.dialog.close()"
-                        class="w-36 rounded-lg bg-sky-50 py-2.5 text-sm font-semibold text-sky-600 transition hover:bg-sky-100">
+                        class="w-36 rounded-lg bg-sky-50 py-2.5 text-sm text-sky-600 transition hover:bg-sky-100">
                     キャンセル
                 </button>
                 <button type="button" @click="accept()"
-                        class="w-36 rounded-lg bg-rose-50 py-2.5 text-sm font-semibold text-rose-500 transition hover:bg-rose-100">
+                        class="w-36 rounded-lg bg-rose-50 py-2.5 text-sm text-rose-500 transition hover:bg-rose-100">
                     アーカイブ
                 </button>
             </div>

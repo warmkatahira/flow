@@ -20,7 +20,7 @@
             <span class="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white text-sky-600 ring-1 ring-slate-200"
                   title="{{ $isMention ? 'メンション' : 'フォロー中のタスク' }}">
                 @if ($isMention)
-                    <span class="text-[9px] font-bold leading-none">@</span>
+                    <span class="text-[9px] leading-none">@</span>
                 @else
                     <x-follow-icon class="h-2.5 w-2.5" />
                 @endif

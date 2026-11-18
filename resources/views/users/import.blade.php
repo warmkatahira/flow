@@ -1,7 +1,7 @@
 <x-layouts.app title="CSV でユーザー登録">
     <x-slot:header>
         <div class="flex items-center justify-between gap-3">
-            <h1 class="text-lg font-bold text-slate-800">CSV でユーザー登録</h1>
+            <h1 class="text-lg text-slate-800">CSV でユーザー登録</h1>
             <a href="{{ route('users.index') }}" class="text-sm text-slate-600 hover:text-slate-900">一覧へ戻る</a>
         </div>
     </x-slot:header>
@@ -9,7 +9,7 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         @if (session('importProblems'))
             <div class="rounded-xl bg-rose-50 px-5 py-4 ring-1 ring-rose-200">
-                <h2 class="text-sm font-bold text-rose-800">
+                <h2 class="text-sm text-rose-800">
                     問題のある行があるため、1件も登録していません。CSV を直してもう一度アップロードしてください。
                 </h2>
                 <ul class="mt-2 space-y-1 text-sm text-rose-700">
@@ -30,7 +30,7 @@
                 <div>
                     <x-input-label for="csv" value="CSV ファイル" :required="true" />
                     <input autocomplete="off" id="csv" name="csv" type="file" accept=".csv,text/csv" required
-                           class="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-sky-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-sky-700 hover:file:bg-sky-100">
+                           class="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-sky-50 file:px-4 file:py-2 file:text-sm file: file:text-sky-700 hover:file:bg-sky-100">
                     <p class="mt-1 text-xs text-slate-500">
                         1MB、{{ $maxRows }}件まで。UTF-8 / Shift_JIS（Excel の CSV）に対応しています。
                     </p>
@@ -43,8 +43,8 @@
 
         <div class="rounded-xl bg-white px-6 py-6 shadow-sm">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-sm font-bold text-slate-700">CSV の形式</h2>
-                <a href="{{ route('users.import.template') }}" class="text-sm font-semibold text-sky-700 hover:text-sky-900">雛形をダウンロード</a>
+                <h2 class="text-sm text-slate-700">CSV の形式</h2>
+                <a href="{{ route('users.import.template') }}" class="text-sm text-sky-700 hover:text-sky-900">雛形をダウンロード</a>
             </div>
 
             <p class="mt-2 text-xs text-slate-500">1行目は見出しにしてください。列の順番は問いません。</p>

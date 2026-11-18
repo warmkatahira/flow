@@ -59,7 +59,7 @@
 
                 <div x-show="open" x-cloak @click.outside="open = false" x-transition
                      class="absolute right-0 top-9 z-20 w-48 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
-                    <p class="px-3 py-1 text-[10px] font-bold text-slate-400">グループに入れる</p>
+                    <p class="px-3 py-1 text-[10px] text-slate-400">グループに入れる</p>
 
                     <form autocomplete="off" method="POST" action="{{ route('projects.group.update', $project) }}">
                         @csrf
@@ -68,7 +68,7 @@
                         {{-- チェックはドラッグで動かしたあとも合うよう store から出す（メニューは x-cloak で隠れているので、初期化前の見た目は気にしない） --}}
                         <button type="submit" name="group_id" value=""
                                 class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm transition hover:bg-slate-100"
-                                :class="$store.projectGroups.of({{ $project->id }}) === null ? 'font-semibold text-sky-700' : 'text-slate-700'">
+                                :class="$store.projectGroups.of({{ $project->id }}) === null ? ' text-sky-700' : 'text-slate-700'">
                             <span class="w-3 text-xs" x-text="$store.projectGroups.of({{ $project->id }}) === null ? '✓' : ''">{{ $currentGroupId === null ? '✓' : '' }}</span>
                             グループなし
                         </button>
@@ -76,7 +76,7 @@
                         @foreach ($groups as $group)
                             <button type="submit" name="group_id" value="{{ $group->id }}"
                                     class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm transition hover:bg-slate-100"
-                                :class="$store.projectGroups.of({{ $project->id }}) === {{ $group->id }} ? 'font-semibold text-sky-700' : 'text-slate-700'">
+                                :class="$store.projectGroups.of({{ $project->id }}) === {{ $group->id }} ? ' text-sky-700' : 'text-slate-700'">
                                 <span class="w-3 text-xs" x-text="$store.projectGroups.of({{ $project->id }}) === {{ $group->id }} ? '✓' : ''">{{ $currentGroupId === $group->id ? '✓' : '' }}</span>
                                 <span class="min-w-0 truncate">{{ $group->name }}</span>
                             </button>

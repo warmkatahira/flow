@@ -1,6 +1,6 @@
 {{-- プロジェクトの中身（システム管理者の閲覧用）。ボードとファイルだけ。リアルタイム更新のチャンネルには入らない --}}
 @php
-    $tabClass = 'inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-b-2 px-4 py-3 text-sm font-semibold transition';
+    $tabClass = 'inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-b-2 px-4 py-3 text-sm transition';
 @endphp
 
 <x-layouts.app :title="$project->name" fill>
@@ -13,7 +13,7 @@
 
             <div class="flex flex-wrap items-center gap-3">
                 <x-project-icon :project="$project" />
-                <h1 class="min-w-0 truncate text-lg font-bold text-slate-800">{{ $project->name }}</h1>
+                <h1 class="min-w-0 truncate text-lg text-slate-800">{{ $project->name }}</h1>
                 @if ($project->isPersonal())
                     <span class="inline-flex rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-700">My Project</span>
                 @endif

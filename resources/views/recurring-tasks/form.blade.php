@@ -60,7 +60,7 @@
 
                 {{-- ひな形 --}}
                 <section class="{{ $sectionClass }} space-y-5">
-                    <h2 class="text-sm font-bold text-slate-500">作るタスク</h2>
+                    <h2 class="text-sm text-slate-500">作るタスク</h2>
 
                     <div>
                         <label for="title" class="{{ $labelClass }}">タイトル</label>
@@ -184,7 +184,7 @@
 
                 {{-- 繰り返し --}}
                 <section class="{{ $sectionClass }} space-y-5">
-                    <h2 class="text-sm font-bold text-slate-500">繰り返し</h2>
+                    <h2 class="text-sm text-slate-500">繰り返し</h2>
 
                     <div class="flex flex-wrap items-end gap-3">
                         <div>
@@ -281,7 +281,7 @@
 
                 <div class="flex items-center justify-end gap-3">
                     <a href="{{ route('recurring-tasks.index', $project) }}" class="rounded-lg px-4 py-2 text-sm text-slate-600 hover:bg-slate-100">キャンセル</a>
-                    <button type="submit" class="rounded-lg bg-sky-600 px-6 py-2 text-sm font-semibold text-white transition hover:bg-sky-700">
+                    <button type="submit" class="rounded-lg bg-sky-600 px-6 py-2 text-sm text-white transition hover:bg-sky-700">
                         {{ $editing ? '更新する' : '作る' }}
                     </button>
                 </div>

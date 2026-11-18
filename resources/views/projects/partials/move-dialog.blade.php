@@ -5,7 +5,7 @@
             @csrf
 
             <div>
-                <h2 class="text-base font-bold text-slate-800" >タスクを移動</h2>
+                <h2 class="text-base text-slate-800" >タスクを移動</h2>
                 <p class="mt-1 truncate text-sm text-slate-500" x-text="name"></p>
             </div>
 
@@ -33,11 +33,11 @@
 
             <div class="flex justify-end gap-2">
                 <button type="button" @click="$refs.dialog.close()"
-                        class="rounded-lg border border-slate-300 bg-white px-4 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                        class="rounded-lg border border-slate-300 bg-white px-4 py-1.5 text-sm text-slate-700 transition hover:bg-slate-50">
                     キャンセル
                 </button>
                 <button type="submit" :disabled="! canSubmit"
-                        class="rounded-lg bg-sky-600 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:opacity-50">
+                        class="rounded-lg bg-sky-600 px-4 py-1.5 text-sm text-white transition hover:bg-sky-700 disabled:opacity-50">
                     移動
                 </button>
             </div>

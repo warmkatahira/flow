@@ -5,7 +5,7 @@
     $following = $task->followers()->whereKey(auth()->id())->exists();
     $rowClass = 'flex items-start gap-3 text-sm text-slate-500';
     $inputClass = 'block w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm text-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 focus:outline-none';
-    $saveClass = 'rounded-lg bg-sky-600 px-3 py-1 text-xs font-semibold text-white hover:bg-sky-700';
+    $saveClass = 'rounded-lg bg-sky-600 px-3 py-1 text-xs text-white hover:bg-sky-700';
     $cancelClass = 'text-xs text-slate-600 hover:text-slate-900';
 @endphp
 
@@ -216,7 +216,7 @@
                 </span>
 
                 <h3 x-show="! editing" @click="editing = true; $nextTick(() => $refs.name.select())"
-                    class="min-w-0 flex-1 cursor-text break-words text-sm font-bold text-slate-800">{{ $checklist->title }}</h3>
+                    class="min-w-0 flex-1 cursor-text break-words text-sm text-slate-800">{{ $checklist->title }}</h3>
 
                 <form data-task-form autocomplete="off" method="POST" action="{{ route('checklists.update', $checklist) }}" x-show="editing" x-cloak
                       class="flex min-w-0 flex-1 items-center gap-2">
@@ -387,7 +387,7 @@
 
         {{-- ドラッグ中の受け皿 --}}
         <div x-show="dragging > 0" x-cloak
-             class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center gap-2 rounded-xl bg-sky-50/90 text-sm font-semibold text-sky-600">
+             class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center gap-2 rounded-xl bg-sky-50/90 text-sm text-sky-600">
             <x-paperclip-icon class="h-5 w-5" />
             ここにドロップして添付
         </div>
@@ -434,7 +434,7 @@
                 <x-paperclip-icon class="h-4 w-4" />
                 ファイルを添付
             </button>
-            <button type="submit" class="rounded-lg bg-sky-500 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-600">コメントを投稿</button>
+            <button type="submit" class="rounded-lg bg-sky-500 px-4 py-1.5 text-xs text-white transition hover:bg-sky-600">コメントを投稿</button>
         </div>
     </form>
 
@@ -531,7 +531,7 @@
                                 {{-- PDF は押すとこの画面の上でプレビューする --}}
                                 <x-pdf-preview :attachment="$attachment" class="max-w-full">
                                     <span class="flex max-w-full items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 transition hover:border-sky-400 hover:bg-sky-50">
-                                        <span class="shrink-0 rounded bg-rose-500 px-1 text-[10px] font-bold leading-4 text-white">PDF</span>
+                                        <span class="shrink-0 rounded bg-rose-500 px-1 text-[10px] leading-4 text-white">PDF</span>
                                         <span class="min-w-0 truncate">{{ $attachment->name }}</span>
                                         <span class="shrink-0 text-slate-400">{{ $attachment->humanSize() }}</span>
                                     </span>

@@ -24,7 +24,7 @@
         @endif
     </div>
 
-    <h1 class="mt-2 break-words text-xl font-bold text-slate-800">{{ $task->title }}</h1>
+    <h1 class="mt-2 break-words text-xl text-slate-800">{{ $task->title }}</h1>
 
     <dl class="mt-5 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
         <dt class="text-slate-500">期間</dt>
@@ -58,7 +58,7 @@
     </dl>
 
     <section class="mt-6">
-        <h2 class="text-sm font-bold text-slate-700">説明</h2>
+        <h2 class="text-sm text-slate-700">説明</h2>
         @if ($task->description)
             <div class="rich-text mt-2 break-words text-sm text-slate-700">{{ $task->descriptionHtml() }}</div>
         @else
@@ -68,7 +68,7 @@
 
     @foreach ($task->checklists as $checklist)
         <section class="mt-6">
-            <h2 class="text-sm font-bold text-slate-700">
+            <h2 class="text-sm text-slate-700">
                 {{ $checklist->title }}
                 <span class="ml-1 font-normal text-slate-400">{{ $checklist->progress() }}%</span>
             </h2>
@@ -96,7 +96,7 @@
     @endforeach
 
     <section class="mt-6">
-        <h2 class="text-sm font-bold text-slate-700">コメント <span class="ml-1 font-normal text-slate-400">{{ $task->comments->count() }}</span></h2>
+        <h2 class="text-sm text-slate-700">コメント <span class="ml-1 font-normal text-slate-400">{{ $task->comments->count() }}</span></h2>
         <div class="mt-2 space-y-3">
             @forelse ($task->comments as $comment)
                 <div class="flex gap-3">

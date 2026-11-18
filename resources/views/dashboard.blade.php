@@ -1,15 +1,15 @@
 <x-layouts.app title="ダッシュボード">
     <x-slot:header>
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h1 class="text-lg font-bold text-slate-800">ダッシュボード</h1>
+            <h1 class="text-lg text-slate-800">ダッシュボード</h1>
 
             <div class="flex items-center gap-2">
                 <a href="{{ route('project-groups.create') }}"
-                   class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                   class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 transition hover:bg-slate-50">
                     グループを作成
                 </a>
                 <a href="{{ route('projects.create') }}"
-                   class="inline-flex items-center justify-center rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700">
+                   class="inline-flex items-center justify-center rounded-lg bg-sky-600 px-4 py-2 text-sm text-white transition hover:bg-sky-700">
                     プロジェクトを作成
                 </a>
             </div>
@@ -20,7 +20,7 @@
         {{-- 自分専用の My Project。お気に入りやグループには混ぜず、いつもいちばん上に置く --}}
         @if ($personalProject)
             <section class="mb-8">
-                <h2 class="mb-3 text-sm font-bold text-slate-500">My Project</h2>
+                <h2 class="mb-3 text-sm text-slate-500">My Project</h2>
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     <x-project-card :project="$personalProject" class="h-full" />
                 </div>
@@ -28,7 +28,7 @@
         @endif
 
         @if ($projects->isEmpty())
-            <h2 class="mb-4 text-sm font-bold text-slate-500">参加しているプロジェクト</h2>
+            <h2 class="mb-4 text-sm text-slate-500">参加しているプロジェクト</h2>
 
             <div class="rounded-xl bg-white p-10 text-center shadow-sm">
                 <p class="font-medium text-slate-700">参加しているプロジェクトはありません。</p>
@@ -36,7 +36,7 @@
                     プロジェクトを作成するか、オーナーに参加者として追加してもらってください。
                 </p>
                 <a href="{{ route('projects.create') }}"
-                   class="mt-5 inline-flex items-center justify-center rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700">
+                   class="mt-5 inline-flex items-center justify-center rounded-lg bg-sky-600 px-4 py-2 text-sm text-white transition hover:bg-sky-700">
                     プロジェクトを作成
                 </a>
             </div>
@@ -70,7 +70,7 @@
                  }"
                  x-init="$store.favorites.ids = @js($favoriteIds); $store.projectGroups.assigned = @js((object) $assignedGroups->all())">
                 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-                    <h2 class="text-sm font-bold text-slate-500">
+                    <h2 class="text-sm text-slate-500">
                         参加しているプロジェクト
                         <span class="ml-1 font-normal text-slate-400"
                               x-text="normalized() === '' ? '{{ $projects->count() }}件' : hitCount + '件'"></span>
@@ -103,7 +103,7 @@
                     描画しておいて store の状態で出し分ける。
                 --}}
                 <div x-cloak class="mb-6">
-                    <h3 class="mb-3 flex items-center gap-2 text-sm font-bold text-slate-700">
+                    <h3 class="mb-3 flex items-center gap-2 text-sm text-slate-700">
                         <svg class="h-4 w-4 fill-amber-400 text-amber-400" viewBox="0 0 20 20"
                              stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                             <path stroke-linejoin="round"
@@ -196,7 +196,7 @@
                                  x-show="visible">
                             <button type="button" @click="toggle()" @mouseenter="dragEnter()" @mouseleave="dragLeave()"
                                     :aria-expanded="(open || normalized() !== '') ? 'true' : 'false'"
-                                    class="flex w-full items-center gap-2 border-b border-slate-300/70 bg-slate-200/70 px-4 py-2.5 text-left text-sm font-bold transition hover:bg-slate-200 {{ $groupName === '' ? 'text-slate-500' : 'text-slate-700' }}">
+                                    class="flex w-full items-center gap-2 border-b border-slate-300/70 bg-slate-200/70 px-4 py-2.5 text-left text-sm transition hover:bg-slate-200 {{ $groupName === '' ? 'text-slate-500' : 'text-slate-700' }}">
                                 <svg class="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300"
                                      :class="(open || normalized() !== '') && 'rotate-90'"
                                      viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

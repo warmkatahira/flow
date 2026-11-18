@@ -1,6 +1,6 @@
 <x-layouts.app title="ユーザー登録">
     <x-slot:header>
-        <h1 class="text-lg font-bold text-slate-800">ユーザー登録</h1>
+        <h1 class="text-lg text-slate-800">ユーザー登録</h1>
     </x-slot:header>
 
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

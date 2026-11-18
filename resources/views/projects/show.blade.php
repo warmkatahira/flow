@@ -26,7 +26,7 @@
                     @if ($isOwner)
                         <form autocomplete="off" method="POST" action="{{ route('projects.unarchive', $project) }}">
                             @csrf
-                            <button type="submit" class="rounded-lg bg-amber-600 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-700">元に戻す</button>
+                            <button type="submit" class="rounded-lg bg-amber-600 px-3 py-1 text-xs text-white hover:bg-amber-700">元に戻す</button>
                         </form>
                     @endif
                 </div>
@@ -84,7 +84,7 @@
                 <div class="max-w-3xl">
                 <div class="rounded-xl bg-white shadow-sm overflow-hidden">
                     <div class="border-b border-slate-100 px-5 py-4">
-                        <h2 class="text-sm font-bold text-slate-700">参加者（{{ $project->users->count() }}人）</h2>
+                        <h2 class="text-sm text-slate-700">参加者（{{ $project->users->count() }}人）</h2>
                     </div>
 
                     <ul class="divide-y divide-slate-100">

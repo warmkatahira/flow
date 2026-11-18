@@ -16,7 +16,7 @@
         {{-- My Project はアーカイブできない --}}
         @unless ($project->isPersonal())
         <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-6 py-5">
-            <h2 class="text-sm font-bold text-amber-800">プロジェクトをアーカイブ</h2>
+            <h2 class="text-sm text-amber-800">プロジェクトをアーカイブ</h2>
             <p class="mt-1 text-xs text-amber-700">
                 ダッシュボードに出なくなり、ボードは読み取り専用になります。データは残るので、いつでも元に戻せます。
             </p>
@@ -24,7 +24,7 @@
                   data-archive-confirm="プロジェクト" data-name="{{ $project->name }}">
                 @csrf
                 <button type="submit"
-                        class="inline-flex items-center justify-center rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-amber-700">
+                        class="inline-flex items-center justify-center rounded-lg bg-amber-600 px-4 py-2 text-sm text-white transition hover:bg-amber-700">
                     アーカイブする
                 </button>
             </form>

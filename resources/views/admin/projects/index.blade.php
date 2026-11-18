@@ -1,7 +1,7 @@
 <x-layouts.app title="プロジェクト管理">
     <x-slot:header>
         <div>
-            <h1 class="text-lg font-bold text-slate-800">プロジェクト管理</h1>
+            <h1 class="text-lg text-slate-800">プロジェクト管理</h1>
             <p class="mt-1 text-xs text-slate-500">ユーザーを選ぶと、参加しているプロジェクトを閲覧できます。閲覧専用で、見ても本人への通知や既読などアプリ内の記録は残りません。</p>
         </div>
     </x-slot:header>
@@ -42,7 +42,7 @@
                             <td class="px-4 py-3 text-right tabular-nums text-slate-700">{{ $user->projects_count }}</td>
                             <td class="px-4 py-3 text-right">
                                 <a href="{{ route('admin.projects.user', $user) }}"
-                                   class="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
+                                   class="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 transition hover:bg-slate-50">
                                     プロジェクトを見る
                                 </a>
                             </td>

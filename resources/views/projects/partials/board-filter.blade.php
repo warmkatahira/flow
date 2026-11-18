@@ -43,7 +43,7 @@
 
     <div x-show="menuOpen" x-cloak x-transition role="menu"
          class="absolute right-0 top-full z-30 mt-2 w-64 rounded-xl bg-white p-1.5 shadow-xl ring-1 ring-slate-200">
-        <p class="px-2 pb-1 pt-1 text-xs font-bold text-slate-400">よく使う</p>
+        <p class="px-2 pb-1 pt-1 text-xs text-slate-400">よく使う</p>
         @foreach ($quickFilters as [$field, $toggle, $label])
             <button type="button" role="menuitemcheckbox" @click="$store.boardFilter.{{ $toggle }}()"
                     :aria-checked="$store.boardFilter.{{ $field }} ? 'true' : 'false'" title="{{ $label }}"
@@ -116,7 +116,7 @@
     <div x-show="filterOpen" x-cloak
          class="absolute right-0 top-full z-30 mt-2 grid w-[46rem] max-w-[calc(100vw-2rem)] grid-cols-4 divide-x divide-slate-100 rounded-xl bg-white shadow-xl ring-1 ring-slate-200">
         <div class="p-3">
-            <p class="mb-1 px-2 text-sm font-bold text-slate-600">ステータス</p>
+            <p class="mb-1 px-2 text-sm text-slate-600">ステータス</p>
             @foreach (TaskStatus::cases() as $status)
                 <button type="button" @click="$store.boardFilter.toggle('statuses', @js($status->value))"
                         :class="$store.boardFilter.statuses.includes(@js($status->value)) && 'bg-sky-50'"
@@ -128,7 +128,7 @@
         </div>
 
         <div class="p-3">
-            <p class="mb-1 px-2 text-sm font-bold text-slate-600">締切日</p>
+            <p class="mb-1 px-2 text-sm text-slate-600">締切日</p>
             @foreach ($dueOptions as $value => $label)
                 <button type="button" @click="$store.boardFilter.toggle('dues', @js($value))"
                         :class="$store.boardFilter.dues.includes(@js($value)) && 'bg-sky-50 text-sky-600'"
@@ -146,7 +146,7 @@
         </div>
 
         <div class="p-3">
-            <p class="mb-1 px-2 text-sm font-bold text-slate-600">タグ</p>
+            <p class="mb-1 px-2 text-sm text-slate-600">タグ</p>
             {{-- タグは増減するので、ボードと一緒に取り直す --}}
             <div data-live-filter-labels class="max-h-60 overflow-y-auto [scrollbar-width:thin]">
                 @include('projects.partials.filter-labels')
@@ -154,7 +154,7 @@
         </div>
 
         <div class="flex min-h-0 flex-col p-3">
-            <p class="mb-1 px-2 text-sm font-bold text-slate-600">担当者</p>
+            <p class="mb-1 px-2 text-sm text-slate-600">担当者</p>
             <div class="max-h-60 overflow-y-auto [scrollbar-width:thin]">
                 <button type="button" @click="$store.boardFilter.toggle('assignees', 0)"
                         :class="$store.boardFilter.assignees.includes(0) && 'bg-sky-50'"
@@ -175,7 +175,7 @@
             {{-- 絞り込んでいないときは押せない --}}
             <button type="button" @click="$store.boardFilter.clear()"
                     :disabled="$store.boardFilter.count === 0 && ! $store.boardFilter.mine && ! $store.boardFilter.followed && ! $store.boardFilter.unread"
-                    class="group mt-auto inline-flex items-center gap-1.5 self-end rounded-full bg-rose-50 py-1 pl-1.5 pr-3 text-xs font-semibold text-rose-600 ring-1 ring-rose-200 transition hover:bg-rose-500 hover:text-white hover:ring-rose-500 disabled:cursor-default disabled:bg-slate-50 disabled:text-slate-300 disabled:ring-slate-200">
+                    class="group mt-auto inline-flex items-center gap-1.5 self-end rounded-full bg-rose-50 py-1 pl-1.5 pr-3 text-xs text-rose-600 ring-1 ring-rose-200 transition hover:bg-rose-500 hover:text-white hover:ring-rose-500 disabled:cursor-default disabled:bg-slate-50 disabled:text-slate-300 disabled:ring-slate-200">
                 <svg class="h-4 w-4 transition-transform duration-300 group-enabled:group-hover:rotate-90" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" />
                 </svg>

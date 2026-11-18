@@ -5,7 +5,7 @@
 <dialog x-ref="cropper" @cancel.prevent="cancel()"
         class="m-auto w-[26rem] max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-0 shadow-2xl backdrop:bg-slate-900/50">
     <div class="px-6 pb-6 pt-5">
-        <p class="text-center text-sm font-bold text-slate-700">画像表示エリアを変更</p>
+        <p class="text-center text-sm text-slate-700">画像表示エリアを変更</p>
         <p class="mt-1 text-center text-xs text-slate-500">ドラッグで位置、スライダーかホイールで大きさを調整します</p>
 
         {{-- 枠の外は暗くする。枠の中が切り抜かれる --}}
@@ -37,9 +37,9 @@
 
         <div class="mt-5 grid grid-cols-2 gap-3">
             <button type="button" @click="cancel()"
-                    class="rounded-xl bg-sky-50 py-2.5 text-sm font-semibold text-sky-600 transition hover:bg-sky-100">キャンセル</button>
+                    class="rounded-xl bg-sky-50 py-2.5 text-sm text-sky-600 transition hover:bg-sky-100">キャンセル</button>
             <button type="button" @click="save()"
-                    class="rounded-xl bg-sky-500 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-600">保存</button>
+                    class="rounded-xl bg-sky-500 py-2.5 text-sm text-white transition hover:bg-sky-600">保存</button>
         </div>
     </div>
 </dialog>

@@ -1,7 +1,7 @@
 <x-layouts.app title="削除済みユーザー">
     <x-slot:header>
         <div class="flex items-center justify-between gap-3">
-            <h1 class="text-lg font-bold text-slate-800">削除済みユーザー</h1>
+            <h1 class="text-lg text-slate-800">削除済みユーザー</h1>
             <a href="{{ route('users.index') }}" class="text-sm text-slate-600 hover:text-slate-900">一覧へ戻る</a>
         </div>
     </x-slot:header>
@@ -24,7 +24,7 @@
                         </div>
                         <form autocomplete="off" method="POST" action="{{ route('users.restore', $user) }}">
                             @csrf
-                            <button type="submit" class="text-xs font-semibold text-sky-700 hover:text-sky-900">元に戻す</button>
+                            <button type="submit" class="text-xs text-sky-700 hover:text-sky-900">元に戻す</button>
                         </form>
                     </li>
                 @endforeach

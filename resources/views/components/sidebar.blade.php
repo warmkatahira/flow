@@ -23,13 +23,13 @@
         <div data-sidebar-scroll class="flex-1 space-y-5 overflow-y-auto px-2 py-4 [scrollbar-width:thin]">
             @if ($personalProject)
                 <section>
-                    <h2 class="px-2 pb-1 text-[11px] font-bold text-slate-400">My Project</h2>
+                    <h2 class="px-2 pb-1 text-[11px] text-slate-400">My Project</h2>
                     <x-sidebar-link :project="$personalProject" :current="$personalProject->id === $currentId" :unread="in_array($personalProject->id, $unreadProjectIds, true)" />
                 </section>
             @endif
 
             <section>
-                <h2 class="px-2 pb-1 text-[11px] font-bold text-slate-400">お気に入り</h2>
+                <h2 class="px-2 pb-1 text-[11px] text-slate-400">お気に入り</h2>
 
                 @foreach ($projects as $project)
                     {{-- 星を押したらその場で増減させるので、全件を置いて出し分ける --}}
@@ -45,7 +45,7 @@
             </section>
 
             <section>
-                <h2 class="px-2 pb-1 text-[11px] font-bold text-slate-400">全プロジェクト</h2>
+                <h2 class="px-2 pb-1 text-[11px] text-slate-400">全プロジェクト</h2>
 
                 @forelse ($sections as $groupName => $groupProjects)
                     @php
@@ -59,7 +59,7 @@
                          @if ($hasCurrent) data-current @endif
                          class="group">
                         <button type="button" @click="toggle()" :aria-expanded="open ? 'true' : 'false'"
-                                class="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-[13px] font-semibold text-slate-200 transition hover:bg-slate-700">
+                                class="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-[13px] text-slate-200 transition hover:bg-slate-700">
                             <svg class="h-4 w-4 shrink-0 text-sky-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                 <path d="M2 5.5A1.5 1.5 0 013.5 4h4.38a1.5 1.5 0 011.06.44L10.5 6h6A1.5 1.5 0 0118 7.5v7a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 012 14.5v-9z" />
                             </svg>

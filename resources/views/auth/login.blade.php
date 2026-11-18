@@ -1,5 +1,5 @@
 <x-layouts.guest>
-    <h1 class="text-lg font-bold text-slate-800 mb-6">ログイン</h1>
+    <h1 class="text-lg text-slate-800 mb-6">ログイン</h1>
 
     <form autocomplete="off" method="POST" action="{{ route('login') }}" class="space-y-5">
         @csrf
