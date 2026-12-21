@@ -4,9 +4,12 @@ namespace Tests\Feature\User;
 
 use App\Enums\ProjectRole;
 use App\Enums\UserRole;
+use App\Mail\UserRegistered;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use RuntimeException;
 use Tests\TestCase;
 
 class UserManagementTest extends TestCase
@@ -73,6 +76,60 @@ class UserManagementTest extends TestCase
             'role' => UserRole::Admin->value,
             'is_active' => true,
         ]);
+    }
+
+    private function register(bool $active = true)
+    {
+        return $this->actingAs(User::factory()->systemAdmin()->create())
+            ->post(route('users.store'), [
+                'name' => '新規 & ユーザー',
+                'email' => 'new@example.com',
+                'role' => UserRole::General->value,
+                'is_active' => (int) $active,
+            ]);
+    }
+
+    public function test_登録すると本人にログイン_ur_lと初期パスワードをメールで送る(): void
+    {
+        Mail::fake();
+
+        $response = $this->register();
+        $password = $response->baseResponse->getSession()->get('issuedPasswords')[0]['password'];
+
+        Mail::assertSentCount(1);
+        Mail::assertSent(UserRegistered::class, function (UserRegistered $mail) use ($password) {
+            $mail->assertSeeInText('新規 & ユーザー 様');
+            $mail->assertSeeInText(route('login'));
+            $mail->assertSeeInText('new@example.com');
+            $mail->assertSeeInText($password);
+
+            return $mail->hasTo('new@example.com');
+        });
+
+        $this->get(route('users.index'))->assertSee('本人にもメールで送りました。');
+    }
+
+    public function test_無効で登録したときはメールを送らない(): void
+    {
+        Mail::fake();
+
+        $this->register(active: false)->assertRedirect(route('users.index'));
+
+        $this->assertDatabaseHas('users', ['email' => 'new@example.com', 'is_active' => false]);
+        Mail::assertNothingSent();
+    }
+
+    public function test_メールを送れなくても登録は成功しパスワードを画面に出す(): void
+    {
+        Mail::shouldReceive('to')->andThrow(new RuntimeException('届かない'));
+
+        $this->register()
+            ->assertRedirect(route('users.index'))
+            ->assertSessionHas('error')
+            ->assertSessionHas('issuedPasswords');
+
+        $this->assertDatabaseHas('users', ['email' => 'new@example.com']);
+        $this->get(route('users.index'))->assertSee('案内メールを送信できませんでした')->assertSee('本人に伝えてください。');
     }
 
     public function test_編集ではパスワードを変更できない(): void

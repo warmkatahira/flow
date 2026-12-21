@@ -6,7 +6,7 @@
             <div>
                 <h2 class="text-sm text-amber-800">発行したパスワード</h2>
                 <p class="mt-1 text-xs text-amber-700">
-                    この画面を離れると二度と表示できません。本人に伝えてください。初回ログイン時に変更が必要です。
+                    この画面を離れると二度と表示できません。{{ session('passwordMailed') ? '本人にもメールで送りました。' : '本人に伝えてください。' }}初回ログイン時に変更が必要です。
                 </p>
             </div>
             <button type="button" @click="download()"

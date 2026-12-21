@@ -6,12 +6,15 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\StoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
+use App\Mail\UserRegistered;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
+use Throwable;
 
 /**
  * ユーザー管理（システム管理者のみ）
@@ -53,10 +56,29 @@ class UserController extends Controller
             return [$user, $password];
         });
 
-        return redirect()
+        $redirect = redirect()
             ->route('users.index')
-            ->with('status', 'ユーザーを登録しました。')
             ->with('issuedPasswords', [[...$user->only('name', 'email'), 'password' => $password]]);
+
+        // 無効のまま登録した人はまだログインできないので、案内は送らない
+        if (! $user->is_active) {
+            return $redirect->with('status', 'ユーザーを登録しました（無効のため、案内メールは送っていません）。');
+        }
+
+        // メールを送れなくても登録は成功させる。パスワードは画面に出るので、手で伝えられる
+        try {
+            Mail::to($user->email)->send(new UserRegistered($user, $password));
+        } catch (Throwable $e) {
+            report($e);
+
+            return $redirect
+                ->with('status', 'ユーザーを登録しました。')
+                ->with('error', '案内メールを送信できませんでした。下のパスワードを本人に伝えてください。');
+        }
+
+        return $redirect
+            ->with('status', 'ユーザーを登録し、案内メールを送りました。')
+            ->with('passwordMailed', true);
     }
 
     /**
