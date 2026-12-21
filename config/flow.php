@@ -9,14 +9,15 @@ return [
     |
     | UserSeeder が作成するシステム管理者であり、本番以外の環境ではログイン画面の
     | 初期値としても使う（すぐにログインできるようにするため）。
-    | 本番環境では値を空にするか、必ず別のパスワードを設定すること。
+    | パスワードには既定値を置かない。.env で設定していないと UserSeeder がエラーで止まる。
+    | 本番環境では、ほかで使っていないパスワードを設定すること。
     |
     */
 
     'test_account' => [
         'name' => env('FLOW_TEST_ACCOUNT_NAME', 'システム管理者'),
         'email' => env('FLOW_TEST_ACCOUNT_EMAIL', 't.katahira@warm.co.jp'),
-        'password' => env('FLOW_TEST_ACCOUNT_PASSWORD', 'katahira134'),
+        'password' => env('FLOW_TEST_ACCOUNT_PASSWORD'),
     ],
 
 ];
