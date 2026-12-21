@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "style": {
+    "file": "assets/fonts-3HGtLq_a.css",
+    "familyStyles": {
+      "kosugi-maru": "@font-face {\n  font-family: \"Kosugi Maru\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"/build/assets/kosugi-maru-400-normal-Cy8WNIvD.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;\n}\n\n@font-face {\n  font-family: \"Kosugi Maru\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"/build/assets/kosugi-maru-400-normal-DRPsHOfb.woff\") format(\"woff\");\n  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;\n}\n\n@font-face {\n  font-family: \"Kosugi Maru\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"/build/assets/kosugi-maru-400-normal-ZXyvm0EH.woff2\") format(\"woff2\"),\n    url(\"/build/assets/kosugi-maru-400-normal-BF7vbeK1.woff\") format(\"woff\");\n}\n\n.font-kosugi-maru {\n  font-family: var(--font-kosugi-maru);\n}",
+      "righteous": "@font-face {\n  font-family: \"Righteous\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"/build/assets/righteous-400-normal-DIzXvQUm.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;\n}\n\n@font-face {\n  font-family: \"Righteous\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"/build/assets/righteous-400-normal-CRvo487o.woff\") format(\"woff\");\n  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;\n}\n\n.font-righteous {\n  font-family: var(--font-righteous);\n}"
+    },
+    "variables": {
+      "kosugi-maru": "--font-kosugi-maru: \"Kosugi Maru\";",
+      "righteous": "--font-righteous: \"Righteous\";"
+    }
+  },
+  "preloads": [
+    {
+      "alias": "kosugi-maru",
+      "family": "Kosugi Maru",
+      "weight": 400,
+      "style": "normal",
+      "file": "assets/kosugi-maru-400-normal-Cy8WNIvD.woff2",
+      "as": "font",
+      "type": "font/woff2",
+      "crossorigin": "anonymous"
+    },
+    {
+      "alias": "kosugi-maru",
+      "family": "Kosugi Maru",
+      "weight": 400,
+      "style": "normal",
+      "file": "assets/kosugi-maru-400-normal-ZXyvm0EH.woff2",
+      "as": "font",
+      "type": "font/woff2",
+      "crossorigin": "anonymous"
+    },
+    {
+      "alias": "righteous",
+      "family": "Righteous",
+      "weight": 400,
+      "style": "normal",
+      "file": "assets/righteous-400-normal-DIzXvQUm.woff2",
+      "as": "font",
+      "type": "font/woff2",
+      "crossorigin": "anonymous"
+    }
+  ],
+  "families": {
+    "kosugi-maru": {
+      "family": "Kosugi Maru",
+      "variable": "--font-kosugi-maru",
+      "variants": {
+        "400:normal": {
+          "files": [
+            {
+              "file": "assets/kosugi-maru-400-normal-Cy8WNIvD.woff2",
+              "format": "woff2",
+              "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+            },
+            {
+              "file": "assets/kosugi-maru-400-normal-DRPsHOfb.woff",
+              "format": "woff",
+              "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+            },
+            {
+              "file": "assets/kosugi-maru-400-normal-ZXyvm0EH.woff2",
+              "format": "woff2"
+            },
+            {
+              "file": "assets/kosugi-maru-400-normal-BF7vbeK1.woff",
+              "format": "woff"
+            }
+          ]
+        }
+      }
+    },
+    "righteous": {
+      "family": "Righteous",
+      "variable": "--font-righteous",
+      "variants": {
+        "400:normal": {
+          "files": [
+            {
+              "file": "assets/righteous-400-normal-DIzXvQUm.woff2",
+              "format": "woff2",
+              "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+            },
+            {
+              "file": "assets/righteous-400-normal-CRvo487o.woff",
+              "format": "woff",
+              "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

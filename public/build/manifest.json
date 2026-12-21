@@ -1,0 +1,45 @@
+{
+  "_fonts-3HGtLq_a.css": {
+    "file": "assets/fonts-3HGtLq_a.css",
+    "src": "_fonts-3HGtLq_a.css"
+  },
+  "_kosugi-maru-400-normal-BF7vbeK1.woff": {
+    "file": "assets/kosugi-maru-400-normal-BF7vbeK1.woff",
+    "src": "_kosugi-maru-400-normal-BF7vbeK1.woff"
+  },
+  "_kosugi-maru-400-normal-Cy8WNIvD.woff2": {
+    "file": "assets/kosugi-maru-400-normal-Cy8WNIvD.woff2",
+    "src": "_kosugi-maru-400-normal-Cy8WNIvD.woff2"
+  },
+  "_kosugi-maru-400-normal-DRPsHOfb.woff": {
+    "file": "assets/kosugi-maru-400-normal-DRPsHOfb.woff",
+    "src": "_kosugi-maru-400-normal-DRPsHOfb.woff"
+  },
+  "_kosugi-maru-400-normal-ZXyvm0EH.woff2": {
+    "file": "assets/kosugi-maru-400-normal-ZXyvm0EH.woff2",
+    "src": "_kosugi-maru-400-normal-ZXyvm0EH.woff2"
+  },
+  "_righteous-400-normal-CRvo487o.woff": {
+    "file": "assets/righteous-400-normal-CRvo487o.woff",
+    "src": "_righteous-400-normal-CRvo487o.woff"
+  },
+  "_righteous-400-normal-DIzXvQUm.woff2": {
+    "file": "assets/righteous-400-normal-DIzXvQUm.woff2",
+    "src": "_righteous-400-normal-DIzXvQUm.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-6CTFiacW.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BfXVGlBu.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
