@@ -8,7 +8,7 @@
    @if ($current) aria-current="page" @endif
    data-unread="{{ $unread ? 'true' : 'false' }}" :data-unread="$store.unread.hasProject({{ $project->id }}) ? 'true' : 'false'"
    {{ $attributes->merge(['class' => 'flex items-center gap-2 rounded-lg px-2 py-1 text-[13px] transition '.($current ? 'bg-sky-500 text-white' : 'text-slate-200 hover:bg-slate-700 data-[unread=true]:text-white')]) }}>
-    <x-project-icon :project="$project" size="xs" />
+    <x-project-icon :project="$project" size="sm" />
     <span class="min-w-0 flex-1 truncate">{{ $project->name }}</span>
     <span @unless ($unread) style="display: none" @endunless x-show="$store.unread.hasProject({{ $project->id }})" data-unread-dot
           class="h-2 w-2 shrink-0 rounded-full {{ $current ? 'bg-white' : 'bg-sky-400' }}">
