@@ -137,8 +137,10 @@ Alpine.data('richDescription', (saved) => {
         },
 
         focusout(event) {
-            // ツールバーへ移っただけなら続ける
-            if (this.editing && ! this.$root.contains(event.relatedTarget)) {
+            // 見るだけの表示を隠したときにも、そこからフォーカスが外れて focusout が届く。
+            // それで終えると開いた直後に閉じてしまう（説明があるときにちらつくだけで編集できなかった）ので、
+            // エディタとツールバー（form の中）から外れたときだけ見る。ツールバーへ移っただけなら続ける
+            if (this.editing && this.$refs.input.form.contains(event.target) && ! this.$root.contains(event.relatedTarget)) {
                 this.finish();
             }
         },
