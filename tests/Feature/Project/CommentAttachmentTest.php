@@ -140,6 +140,68 @@ class CommentAttachmentTest extends TestCase
         Storage::disk(TaskCommentAttachment::DISK)->assertMissing($attachment->path);
     }
 
+    public function test_投稿した本人はファイルを1つずつ消せる(): void
+    {
+        $this->comment([
+            UploadedFile::fake()->create('残す.txt', 1),
+            UploadedFile::fake()->create('消す.txt', 1),
+        ]);
+        $target = TaskCommentAttachment::firstWhere('name', '消す.txt');
+
+        $this->actingAs($this->owner)->delete(route('attachments.destroy', $target))
+            ->assertOk()
+            ->assertSee('残す.txt')
+            ->assertDontSee('消す.txt');
+
+        $this->assertModelMissing($target);
+        Storage::disk(TaskCommentAttachment::DISK)->assertMissing($target->path);
+        Storage::disk(TaskCommentAttachment::DISK)->assertExists(TaskCommentAttachment::firstWhere('name', '残す.txt')->path);
+        $this->assertSame(1, TaskComment::count());
+    }
+
+    public function test_本文のないコメントのファイルをすべて消すとコメントも消える(): void
+    {
+        $this->comment([UploadedFile::fake()->create('メモ.txt', 1)], '');
+
+        $this->actingAs($this->owner)->delete(route('attachments.destroy', TaskCommentAttachment::first()))->assertOk();
+
+        $this->assertSame(0, TaskComment::count());
+    }
+
+    public function test_本文のあるコメントはファイルをすべて消しても残る(): void
+    {
+        $this->comment([UploadedFile::fake()->create('メモ.txt', 1)]);
+
+        $this->actingAs($this->owner)->delete(route('attachments.destroy', TaskCommentAttachment::first()))->assertOk();
+
+        $this->assertSame(1, TaskComment::count());
+        $this->assertSame(0, TaskCommentAttachment::count());
+    }
+
+    public function test_投稿した本人以外はファイルを消せない(): void
+    {
+        $member = User::factory()->create();
+        $this->project->users()->attach($member, ['role' => 'member']);
+        $this->comment([UploadedFile::fake()->create('メモ.txt', 1)]);
+        $attachment = TaskCommentAttachment::first();
+
+        $this->actingAs($member)->delete(route('attachments.destroy', $attachment))->assertForbidden();
+        $this->actingAs(User::factory()->create())->delete(route('attachments.destroy', $attachment))->assertNotFound();
+
+        $this->assertModelExists($attachment);
+        Storage::disk(TaskCommentAttachment::DISK)->assertExists($attachment->path);
+    }
+
+    public function test_削除ボタンは投稿した本人にだけ出る(): void
+    {
+        $member = User::factory()->create();
+        $this->project->users()->attach($member, ['role' => 'member']);
+        $this->comment([UploadedFile::fake()->create('メモ.txt', 1)]);
+        // 表示の URL と削除の URL は同じ（メソッドだけ違う）なので、ボタンのラベルで見る
+        $this->actingAs($this->owner)->get(route('tasks.show', $this->task))->assertSee('メモ.txt を削除');
+        $this->actingAs($member)->get(route('tasks.show', $this->task))->assertSee('メモ.txt')->assertDontSee('メモ.txt を削除');
+    }
+
     public function test_タスクを完全に削除するとファイルも消える(): void
     {
         $this->comment([UploadedFile::fake()->create('メモ.txt', 1)]);

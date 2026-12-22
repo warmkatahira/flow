@@ -118,6 +118,7 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsurePasswordIsChanged::c
     Route::delete('comments/{comment}', [TaskCommentController::class, 'destroy'])->name('comments.destroy');
     Route::post('comments/{comment}/reactions', [TaskCommentController::class, 'react'])->name('comments.react');
     Route::get('attachments/{attachment}', [TaskCommentAttachmentController::class, 'show'])->name('attachments.show');
+    Route::delete('attachments/{attachment}', [TaskCommentController::class, 'destroyAttachment'])->name('attachments.destroy');
 
     // 定期タスク
     Route::get('projects/{project}/recurring-tasks', [RecurringTaskController::class, 'index'])->name('recurring-tasks.index');

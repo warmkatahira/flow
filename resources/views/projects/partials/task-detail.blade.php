@@ -519,9 +519,11 @@
                 @endif
 
                 {{-- 添付ファイル。画像は小さく出し、押すと別のタブで開く。それ以外はダウンロード --}}
+                {{-- 投稿した本人は1つずつ消せる（× はマウスなら重ねたときだけ出し、タッチの画面では常に出す） --}}
                 @if ($comment->attachments->isNotEmpty())
                     <div class="mt-1.5 flex flex-wrap items-end gap-2">
                         @foreach ($comment->attachments as $attachment)
+                            <div class="group/file relative max-w-full">
                             @if ($attachment->isInlineImage())
                                 <a href="{{ route('attachments.show', $attachment) }}" target="_blank" rel="noopener" title="{{ $attachment->name }}（{{ $attachment->humanSize() }}）"
                                    class="block overflow-hidden rounded-lg ring-1 ring-slate-200 transition hover:ring-sky-400">
@@ -544,6 +546,22 @@
                                     <span class="shrink-0 text-slate-400">{{ $attachment->humanSize() }}</span>
                                 </a>
                             @endif
+
+                            @if ($mine)
+                                <form data-task-form autocomplete="off" method="POST" action="{{ route('attachments.destroy', $attachment) }}"
+                                      onsubmit="return confirm(@js('「'.$attachment->name.'」を削除します。よろしいですか？'));"
+                                      class="absolute -right-1.5 -top-1.5">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" aria-label="{{ $attachment->name }} を削除" title="このファイルを削除"
+                                            class="flex h-5 w-5 items-center justify-center rounded-full border border-rose-200 bg-white text-rose-600 shadow-sm transition hover:border-rose-500 hover:bg-rose-500 hover:text-white focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/file:opacity-100">
+                                        <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                            <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+                                        </svg>
+                                    </button>
+                                </form>
+                            @endif
+                            </div>
                         @endforeach
                     </div>
                 @endif

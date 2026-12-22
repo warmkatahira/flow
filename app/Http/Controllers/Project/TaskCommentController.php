@@ -112,6 +112,29 @@ class TaskCommentController extends Controller
     }
 
     /**
+     * 添付ファイルを1つだけ消す（投稿した本人だけ）
+     *
+     * 本文がなく、ファイルもなくなったコメントは、中身が何もなくなるのでコメントごと消す。
+     */
+    public function destroyAttachment(Request $request, TaskCommentAttachment $attachment): View
+    {
+        $comment = $attachment->comment;
+
+        $this->authorizeDetail($comment->task);
+
+        abort_unless($comment->user_id === $request->user()->getKey(), 403);
+
+        $attachment->deleteFile();
+        $attachment->delete();
+
+        if (trim($comment->bodyText()) === '' && ! $comment->attachments()->exists()) {
+            $comment->delete();
+        }
+
+        return $this->changed($comment->task);
+    }
+
+    /**
      * 1つのコメントに1人1つ。同じ絵文字を押すと外し、別の絵文字を押すと付け替える
      */
     public function react(Request $request, TaskComment $comment): View
