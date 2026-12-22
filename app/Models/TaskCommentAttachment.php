@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Number;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -103,9 +102,28 @@ class TaskCommentAttachment extends Model
         return $this->isInlineImage() || $this->isPdf();
     }
 
+    /**
+     * 「1.5 MB」の形にする
+     *
+     * Number::fileSize() は PHP の intl 拡張がないと例外になり、本番に入っていなかった（2026-12-22 に
+     * 添付のあるタスクとプロジェクトが 500 で開けなくなった）。拡張に頼らずに組み立てる。
+     */
     public function humanSize(): string
     {
-        return Number::fileSize($this->size, maxPrecision: 1);
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        $size = (float) $this->size;
+        $unit = 0;
+
+        while ($size >= 1024 && $unit < count($units) - 1) {
+            $size /= 1024;
+            $unit++;
+        }
+
+        // 小数は1桁まで。「2.0」は「2」にする
+        $number = number_format($size, 1);
+        $number = str_ends_with($number, '.0') ? substr($number, 0, -2) : $number;
+
+        return "{$number} {$units[$unit]}";
     }
 
     public function deleteFile(): void
