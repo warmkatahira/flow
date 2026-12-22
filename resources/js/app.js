@@ -55,6 +55,44 @@ Alpine.directive('sortable', (element, { expression }, { evaluate }) => {
 });
 
 /**
+ * 1行で書くことが多いが、途中で改行もできる入力欄（textarea に付ける）
+ *
+ * Enter は改行しない。Shift+Enter で改行する。.submit を付けると Enter でそのフォームを送る。
+ * 日本語の変換を確定する Enter では何もしない。高さは中身に合わせて伸び縮みする。
+ */
+Alpine.directive('multiline', (element, { modifiers }, { cleanup }) => {
+    const fit = () => {
+        element.style.height = 'auto';
+        element.style.height = `${element.scrollHeight}px`;
+    };
+
+    const keydown = (event) => {
+        if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) {
+            return;
+        }
+
+        event.preventDefault();
+
+        if (modifiers.includes('submit')) {
+            element.form?.requestSubmit();
+        }
+    };
+
+    element.addEventListener('input', fit);
+    // 隠れている間は高さを測れないので、出てきてフォーカスしたときにも合わせる
+    element.addEventListener('focus', fit);
+    element.addEventListener('keydown', keydown);
+    // x-model が値を入れた後に合わせる
+    requestAnimationFrame(fit);
+
+    cleanup(() => {
+        element.removeEventListener('input', fit);
+        element.removeEventListener('focus', fit);
+        element.removeEventListener('keydown', keydown);
+    });
+});
+
+/**
  * 何もないところを掴んで横へドラッグするとスクロールする（マウスだけ。タッチは元からできる）
  *
  * カードや見出しのドラッグは並べ替えに使うので、ここでは触らない。

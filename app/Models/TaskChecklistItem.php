@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -20,6 +21,14 @@ class TaskChecklistItem extends Model
             'started_on' => 'date',
             'ended_on' => 'date',
         ];
+    }
+
+    /**
+     * 項目名は Shift+Enter で改行できる。ブラウザから届く改行（\r\n）は \n にそろえる
+     */
+    protected function title(): Attribute
+    {
+        return Attribute::set(fn (string $value) => preg_replace('/\R/u', "\n", $value));
     }
 
     /**

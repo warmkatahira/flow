@@ -257,7 +257,7 @@
                 <ul class="mt-2 min-h-2" data-reorder-url="{{ route('checklists.items.reorder', $checklist) }}"
                     x-checklist-items="{{ $task->id }}">
                     @foreach ($checklist->items as $item)
-                        <li data-item-id="{{ $item->id }}" x-data="{ editing: false }" class="flex items-center gap-2 bg-white py-1.5">
+                        <li data-item-id="{{ $item->id }}" x-data="{ editing: false }" class="flex items-start gap-2 bg-white py-1.5">
                             <span data-item-handle title="ドラッグで並べ替え" class="-ml-1.5 shrink-0 cursor-grab text-slate-300 hover:text-slate-500">
                                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path d="M7 4.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM7 10a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM5.5 17a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM16 4.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM14.5 11.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM16 15.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
@@ -278,15 +278,15 @@
                             </form>
 
                             <span x-show="! editing" @click="editing = true; $nextTick(() => $refs.itemName.select())" title="押すと項目名を直せる"
-                                  class="ml-1 min-w-0 flex-1 cursor-text break-words {{ $item->is_done ? 'text-slate-400 line-through' : 'text-slate-700' }}">{{ $item->title }}</span>
+                                  class="ml-1 min-w-0 flex-1 cursor-text whitespace-pre-line break-words {{ $item->is_done ? 'text-slate-400 line-through' : 'text-slate-700' }}">{{ $item->title }}</span>
 
-                            {{-- Escape でやめる（ダイアログまで届くと閉じてしまうので止める） --}}
+                            {{-- Enter で保存、Shift+Enter で改行。Escape でやめる（ダイアログまで届くと閉じてしまうので止める） --}}
                             <form data-task-form autocomplete="off" method="POST" action="{{ route('checklist-items.update', $item) }}" x-show="editing" x-cloak
                                   @keydown.escape.stop.prevent="editing = false"
-                                  class="ml-1 flex min-w-0 flex-1 items-center gap-2">
+                                  class="ml-1 flex min-w-0 flex-1 items-start gap-2">
                                 @csrf
                                 @method('PUT')
-                                <input autocomplete="off" type="text" name="title" x-ref="itemName" value="{{ $item->title }}" required maxlength="255" aria-label="項目名" class="{{ $inputClass }}">
+                                <textarea autocomplete="off" name="title" x-ref="itemName" x-multiline.submit rows="1" required maxlength="255" aria-label="項目名" class="{{ $inputClass }} resize-none overflow-hidden">{{ $item->title }}</textarea>
                                 <button type="submit" class="{{ $saveClass }} shrink-0">保存</button>
                                 <button type="button" @click="editing = false" class="{{ $cancelClass }} shrink-0">やめる</button>
                             </form>
@@ -365,14 +365,14 @@
                     @endforeach
                 </ul>
 
-                {{-- Enter で続けて入力できるよう、送信後もここへカーソルを戻す --}}
+                {{-- Enter で追加、Shift+Enter で改行。続けて入力できるよう、送信後もここへカーソルを戻す --}}
                 <form data-task-form data-refocus="#checklist-item-{{ $checklist->id }}" autocomplete="off" method="POST"
-                      action="{{ route('checklists.items.store', $checklist) }}" class="flex items-center gap-3 py-1.5">
+                      action="{{ route('checklists.items.store', $checklist) }}" class="flex items-start gap-3 py-1.5">
                     @csrf
                     <span class="ml-[18px] h-5 w-5 shrink-0 rounded-md border border-slate-200"></span>
-                    <input autocomplete="off" id="checklist-item-{{ $checklist->id }}" type="text" name="title" required maxlength="255"
-                           placeholder="アイテムを追加" aria-label="アイテムを追加"
-                           class="block w-full bg-transparent text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none">
+                    <textarea autocomplete="off" id="checklist-item-{{ $checklist->id }}" name="title" x-multiline.submit rows="1" required maxlength="255"
+                              placeholder="アイテムを追加（Shift+Enter で改行）" aria-label="アイテムを追加"
+                              class="block w-full resize-none overflow-hidden bg-transparent text-sm leading-5 text-slate-700 placeholder:text-slate-400 focus:outline-none"></textarea>
                 </form>
             </div>
         </section>

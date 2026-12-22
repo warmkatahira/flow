@@ -158,10 +158,11 @@
                                     </div>
                                     <ul class="mt-2 space-y-1.5 pl-4">
                                         <template x-for="(item, i) in checklist.items" :key="i">
-                                            <li class="flex items-center gap-2">
-                                                <span class="h-3.5 w-3.5 shrink-0 rounded border-[1.5px] border-slate-400" aria-hidden="true"></span>
-                                                <input type="text" :name="`checklists[${c}][items][${i}][title]`" x-model="item.title" required maxlength="255" placeholder="項目"
-                                                       class="{{ $smallInputClass }} min-w-0 flex-1 bg-white">
+                                            {{-- 項目は Shift+Enter で改行できる（Enter ではフォームを送らない） --}}
+                                            <li class="flex items-start gap-2">
+                                                <span class="mt-2.5 h-3.5 w-3.5 shrink-0 rounded border-[1.5px] border-slate-400" aria-hidden="true"></span>
+                                                <textarea :name="`checklists[${c}][items][${i}][title]`" x-model="item.title" x-multiline rows="1" required maxlength="255" placeholder="項目（Shift+Enter で改行）"
+                                                          class="{{ $smallInputClass }} min-w-0 flex-1 resize-none overflow-hidden bg-white"></textarea>
                                                 <select :name="`checklists[${c}][items][${i}][assignee_id]`" x-model="item.assignee_id" aria-label="項目の担当者"
                                                         class="{{ $smallInputClass }} w-36 bg-white">
                                                     <option value="">担当者なし</option>

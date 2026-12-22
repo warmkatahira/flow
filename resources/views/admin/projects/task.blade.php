@@ -80,7 +80,7 @@
                                 <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" /></svg>
                             @endif
                         </span>
-                        <span class="min-w-0 flex-1 break-words {{ $item->is_done ? 'text-slate-400 line-through' : 'text-slate-700' }}">{{ $item->title }}</span>
+                        <span class="min-w-0 flex-1 whitespace-pre-line break-words {{ $item->is_done ? 'text-slate-400 line-through' : 'text-slate-700' }}">{{ $item->title }}</span>
                         @if ($item->periodLabel())
                             <span class="shrink-0 whitespace-nowrap text-xs text-slate-500">{{ $item->periodLabel() }}</span>
                         @endif

@@ -217,6 +217,21 @@ class TaskDetailTest extends TestCase
         $this->assertSame('直した項目', $item->refresh()->title);
     }
 
+    public function test_項目名は改行でき_改行は統一して表示でも残す(): void
+    {
+        $checklist = $this->checklist();
+
+        $this->actingAs($this->user)->post(route('checklists.items.store', $checklist), ['title' => "1行目\r\n2行目"])->assertOk();
+        $item = TaskChecklistItem::first();
+        $this->assertSame("1行目\n2行目", $item->title);
+
+        $this->actingAs($this->user)->put(route('checklist-items.update', $item), ['title' => "直した\r\n項目"])
+            ->assertOk()
+            ->assertSee('whitespace-pre-line', false)
+            ->assertSee("直した\n項目", false);
+        $this->assertSame("直した\n項目", $item->refresh()->title);
+    }
+
     public function test_チェックリストを消すと項目も消える(): void
     {
         $checklist = $this->checklist();
