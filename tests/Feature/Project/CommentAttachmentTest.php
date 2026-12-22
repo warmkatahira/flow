@@ -81,7 +81,7 @@ class CommentAttachmentTest extends TestCase
 
     public function test_数と大きさの上限を超えると投稿できない(): void
     {
-        $this->comment(array_map(fn ($i) => UploadedFile::fake()->create("{$i}.txt", 1), range(1, 6)))->assertSessionHasErrors('attachments');
+        $this->comment(array_map(fn ($i) => UploadedFile::fake()->create("{$i}.txt", 1), range(1, TaskCommentAttachment::MAX_FILES + 1)))->assertSessionHasErrors('attachments');
         $this->comment([UploadedFile::fake()->create('大きい.zip', TaskCommentAttachment::MAX_KILOBYTES + 1)])->assertSessionHasErrors('attachments.0');
 
         $this->assertSame(0, TaskComment::count());

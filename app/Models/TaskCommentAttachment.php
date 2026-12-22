@@ -19,7 +19,7 @@ class TaskCommentAttachment extends Model
     public const DISK = 'local';
 
     /** 1つのコメントに付けられる数 */
-    public const MAX_FILES = 5;
+    public const MAX_FILES = 10;
 
     /** 1ファイルの上限（KB） */
     public const MAX_KILOBYTES = 10240;
