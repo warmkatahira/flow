@@ -9,7 +9,7 @@
     $cancelClass = 'text-xs text-slate-600 hover:text-slate-900';
 @endphp
 
-{{-- 見出し。リストの色の付箋にして、白い紙（ダイアログ）にテープで貼る（resources/css/app.css の .note-sheet） --}}
+{{-- 見出し。ボードと同じ白い付箋にして、白い紙（ダイアログ）にテープで貼る（resources/css/app.css の .note-sheet） --}}
 <div style="--lc: {{ $task->list->color }}" class="note-sheet mx-4 mt-6 px-5 pb-4 pt-4 sm:mx-5">
     <div class="flex items-start justify-between gap-4">
         <p class="note-sheet-ink min-w-0 truncate pt-1.5 text-xs">#{{ $task->number }} {{ $task->list->name }}</p>

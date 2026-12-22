@@ -234,13 +234,18 @@ html[data-sidebar-moving] .sidebar-wave {
 
 /*
  * ボードの見た目（付箋）。ボードは点の打たれたホワイトボード、リストは面を持たず見出しの下線だけ、
- * カードはリストの色の付箋にして、上にテープを貼る（傾けるのは試してやめた）
- * リストに style="--lc: 色" を置いて使う
+ * カードは白い付箋にして、上にテープを貼る（傾けるのは試してやめた）
+ * リストに style="--lc: 色" を置いて使う。リストの色は、見出しの下線・「タスクを追加」・番号の文字にだけ出す
  *
- * リストの色は淡い色を並べている（App\Enums\ListColor::pale）。付箋はその色をそのまま使い、
- * 濃い色を自分で選んだときや以前の濃い色のリストでも、明るさと鮮やかさを抑えて付箋らしい淡さにする。
- * 下線と文字は、同じ色相で暗く鮮やかにした色（--lc-ink）にして、淡い色でも見えるようにする
+ * リストの色は淡い色を並べている（App\Enums\ListColor::pale）。下線（--lc-line）と文字（--lc-ink）は、
+ * 同じ色相で暗く鮮やかにした色にして、淡い色でも見えるようにする。
+ * 白い付箋は地の色に埋もれやすいので、細い枠（--note-edge）を影で描き、テープは少し濃くする（--note-tape）
  */
+:root {
+    --note-paper: white;
+    --note-edge: rgb(15 23 42 / 0.1);
+    --note-tape: rgb(203 213 225 / 0.6);
+}
 [style*='--lc'] {
     --lc-paper: oklch(from var(--lc) max(l, 0.9) min(c, 0.09) h);
     --lc-line: oklch(from var(--lc) min(l, 0.72) min(calc(c * 1.8), 0.16) h);
@@ -261,11 +266,12 @@ html[data-sidebar-moving] .sidebar-wave {
     background-color: color-mix(in oklab, var(--lc-paper) 50%, white);
 }
 .note-card {
-    background-color: var(--lc-paper);
+    background-color: var(--note-paper);
     /* 下の端が少し反って浮いているように、下の方をわずかに暗くする（影は .note-lift） */
     background-image: linear-gradient(to bottom, transparent 60%, rgb(15 23 42 / 0.045));
     border-radius: 2px 2px 14px 2px;
     box-shadow:
+        0 0 0 1px var(--note-edge),
         0 1px 1px rgb(15 23 42 / 0.08),
         0 3px 5px -3px rgb(15 23 42 / 0.16);
     transition:
@@ -283,7 +289,7 @@ html[data-sidebar-moving] .sidebar-wave {
     height: 13px;
     translate: calc(-50% + var(--tape-x, 0px)) 0;
     rotate: var(--tape-r, -2deg);
-    background: rgb(255 255 255 / 0.7);
+    background: var(--note-tape);
     box-shadow: 0 0 0 1px rgb(100 116 139 / 0.18);
     pointer-events: none;
 }
@@ -355,7 +361,7 @@ html[data-sidebar-moving] .sidebar-wave {
 }
 
 /*
- * 乗せると右下の角がめくれる。カードは動かさず、色も付箋のまま（青い枠と水色の背景、浮き上がりは付けない）
+ * 乗せると右下の角がめくれる。カードは動かさず、色も白のまま（青い枠と水色の背景、浮き上がりは付けない）
  * めくれは 22px。いちばん低いカードでも ⋯ ボタンの下端は 26px 上にあり、中身は右端から 38px 内側で終わるので重ならない。
  * 念のため押した合図は通す（pointer-events: none）
  */
@@ -371,8 +377,9 @@ html[data-sidebar-moving] .sidebar-wave {
     background: linear-gradient(
         315deg,
         var(--color-slate-100) 0 50%,
-        color-mix(in oklab, var(--lc-paper) 72%, var(--color-slate-900)) 50% 52%,
-        color-mix(in oklab, var(--lc-paper) 88%, white) 54%
+        color-mix(in oklab, var(--note-paper) 72%, var(--color-slate-900)) 50% 52%,
+        var(--color-slate-200) 54%,
+        var(--color-slate-50)
     );
     box-shadow: -3px -3px 6px -2px rgb(15 23 42 / 0.22);
     pointer-events: none;
@@ -384,8 +391,9 @@ html[data-sidebar-moving] .sidebar-wave {
 @media (hover: hover) {
     .note-card.task-card:hover:not(.sortable-chosen, .sortable-ghost, .task-selected) {
         translate: none;
-        background-color: var(--lc-paper);
-        --tw-ring-color: transparent;
+        background-color: var(--note-paper);
+        /* 青い枠の代わりに、ふだんと同じ細い枠を残す */
+        --tw-ring-shadow: 0 0 0 1px var(--note-edge);
         border-bottom-right-radius: 0;
     }
     .note-card.task-card:hover:not(.sortable-chosen, .sortable-ghost, .task-selected)::after {
@@ -508,9 +516,10 @@ html[data-sidebar-moving] .sidebar-wave {
  */
 .note-sheet {
     position: relative;
-    background-color: var(--lc-paper);
+    background-color: var(--note-paper);
     border-radius: 2px 2px 18px 2px;
     box-shadow:
+        0 0 0 1px var(--note-edge),
         0 1px 1px rgb(15 23 42 / 0.08),
         0 10px 14px -10px rgb(15 23 42 / 0.35);
 }
@@ -523,7 +532,7 @@ html[data-sidebar-moving] .sidebar-wave {
     height: 18px;
     translate: -50% 0;
     rotate: 2deg;
-    background: rgb(255 255 255 / 0.62);
+    background: var(--note-tape);
     box-shadow: 0 0 0 1px rgb(100 116 139 / 0.16);
     pointer-events: none;
 }
