@@ -156,6 +156,22 @@ class TaskChecklistController extends Controller
         return $this->checklistChanged($task);
     }
 
+    /**
+     * 項目名を直す
+     */
+    public function updateItem(Request $request, TaskChecklistItem $item): View
+    {
+        $task = $item->checklist->task;
+
+        $this->authorizeDetail($task);
+
+        $item->update($request->validate([
+            'title' => ['required', 'string', 'max:255'],
+        ]));
+
+        return $this->checklistChanged($task, $item->wasChanged('title'));
+    }
+
     public function destroyItem(TaskChecklistItem $item): View
     {
         $task = $item->checklist->task;

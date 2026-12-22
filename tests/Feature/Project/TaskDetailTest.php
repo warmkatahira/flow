@@ -200,6 +200,23 @@ class TaskDetailTest extends TestCase
         $this->assertModelMissing($item);
     }
 
+    public function test_項目名を直せる_チェックの状態は変わらない(): void
+    {
+        $checklist = $this->checklist();
+        $this->actingAs($this->user)->post(route('checklists.items.store', $checklist), ['title' => '項目']);
+        $item = TaskChecklistItem::first();
+
+        $this->actingAs($this->user)->put(route('checklist-items.update', $item), ['title' => '直した項目'])
+            ->assertOk()
+            ->assertSee('直した項目');
+
+        $this->assertSame('直した項目', $item->refresh()->title);
+        $this->assertFalse($item->is_done);
+
+        $this->actingAs($this->user)->put(route('checklist-items.update', $item), ['title' => ''])->assertSessionHasErrors('title');
+        $this->assertSame('直した項目', $item->refresh()->title);
+    }
+
     public function test_チェックリストを消すと項目も消える(): void
     {
         $checklist = $this->checklist();
@@ -218,10 +235,12 @@ class TaskDetailTest extends TestCase
         $outsider = User::factory()->create();
 
         $this->actingAs($outsider)->post(route('checklist-items.toggle', $item))->assertNotFound();
+        $this->actingAs($outsider)->put(route('checklist-items.update', $item), ['title' => '不正'])->assertNotFound();
         $this->actingAs($outsider)->post(route('checklists.items.store', $checklist), ['title' => '不正'])->assertNotFound();
         $this->actingAs($outsider)->delete(route('checklists.destroy', $checklist))->assertNotFound();
 
         $this->assertFalse($item->refresh()->is_done);
+        $this->assertSame('項目', $item->title);
         $this->assertModelExists($checklist);
     }
 
