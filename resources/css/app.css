@@ -171,6 +171,17 @@ html[data-sidebar-moving] .sidebar-wave {
     u {
         text-underline-offset: 2px;
     }
+    /* 文中の URL から作るリンク（長い URL は途中で折り返す） */
+    a {
+        color: var(--color-sky-700);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+    a:hover {
+        color: var(--color-sky-900);
+    }
     span[style*='background-color'] {
         border-radius: 2px;
         padding-inline: 1px;

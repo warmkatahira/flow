@@ -14,6 +14,7 @@ use Dom\Text;
  * エディタ（resources/js/rich-text.js）が出す HTML から、許可した書式だけを残して組み立て直す。
  * 段落・改行・太字・斜体・下線・取り消し線と、決まった値の文字色・背景色・大きさだけを通し、
  * それ以外のタグと属性は捨てる（中の文字は残す）。
+ * リンクは保存せず、表示するときに文中の URL（http / https）から作る。
  */
 class RichText
 {
@@ -47,6 +48,12 @@ class RichText
         '大' => '1.25em',
         '特大' => '1.6em',
     ];
+
+    /**
+     * 文中の URL。日本語の文に続けて書かれても切れるよう、URL に使える ASCII の文字だけを拾う
+     * （日本語を含む URL は、ブラウザからコピーすると % で書き換わった形になる）
+     */
+    private const URL_PATTERN = '~https?://[A-Za-z0-9\-._\~:/?#\[\]@!$&\'()*+,;=%]+~';
 
     private const MARKS = [
         'strong' => 'strong',
@@ -97,8 +104,9 @@ class RichText
      * 表示用の HTML。保存済みの本文ももう一度組み立て直してから出す
      *
      * @param  array<string, string>  $replace  文字の部分の置き換え（エスケープ済みの文字 => HTML）。メンションの色付けに使う
+     * @param  bool  $links  文中の URL を、別のタブで開くリンクにする
      */
-    public static function render(?string $html, array $replace = []): string
+    public static function render(?string $html, array $replace = [], bool $links = false): string
     {
         if ($html === null || $html === '') {
             return '';
@@ -109,7 +117,60 @@ class RichText
         }
 
         // strtr は長い方から置き換えるので、名前が前方一致していても壊れない
-        return self::rebuild($html, $replace === [] ? null : fn (string $escaped) => strtr($escaped, $replace));
+        $escape = $replace === [] ? fn (string $raw) => e($raw) : fn (string $raw) => strtr(e($raw), $replace);
+
+        return self::rebuild($html, $links ? fn (string $raw) => self::linkify($raw, $escape) : $escape);
+    }
+
+    /**
+     * 文字の中の URL をリンクにする。URL の外は $escape で HTML にする
+     *
+     * @param  Closure(string): string  $escape
+     */
+    private static function linkify(string $raw, Closure $escape): string
+    {
+        preg_match_all(self::URL_PATTERN, $raw, $matches, PREG_OFFSET_CAPTURE);
+
+        $out = '';
+        $offset = 0;
+
+        foreach ($matches[0] as [$url, $position]) {
+            $url = self::trimUrl($url);
+
+            // 「https://」だけ、のように行き先のないものはリンクにしない
+            if (! preg_match('~^https?://[^/?#.]+~', $url)) {
+                continue;
+            }
+
+            $out .= $escape(substr($raw, $offset, $position - $offset));
+            $out .= '<a href="'.e($url).'" target="_blank" rel="noopener noreferrer">'.e($url).'</a>';
+            $offset = $position + strlen($url);
+        }
+
+        return $out.$escape(substr($raw, $offset));
+    }
+
+    /**
+     * 文の区切りとして URL の後ろに付いた記号を外す（「https://example.com/.」の「.」、
+     * 「(https://example.com/)」の閉じかっこ）。URL の中で対になっているかっこは残す
+     */
+    private static function trimUrl(string $url): string
+    {
+        while ($url !== '') {
+            $last = substr($url, -1);
+
+            if (str_contains('.,;:!?\'', $last)
+                || ($last === ')' && substr_count($url, ')') > substr_count($url, '('))
+                || ($last === ']' && substr_count($url, ']') > substr_count($url, '['))) {
+                $url = substr($url, 0, -1);
+
+                continue;
+            }
+
+            break;
+        }
+
+        return $url;
     }
 
     /**
@@ -156,7 +217,7 @@ class RichText
     }
 
     /**
-     * @param  (Closure(string): string)|null  $text
+     * @param  (Closure(string): string)|null  $text  文字（エスケープ前）を HTML にする。なければエスケープするだけ
      */
     private static function rebuild(string $html, ?Closure $text = null): string
     {
@@ -205,9 +266,7 @@ class RichText
     private static function node(Node $node, ?Closure $text): string
     {
         if ($node instanceof Text) {
-            $escaped = e($node->data);
-
-            return $text ? $text($escaped) : $escaped;
+            return $text ? $text($node->data) : e($node->data);
         }
 
         if (! $node instanceof Element) {

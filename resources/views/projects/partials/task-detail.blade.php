@@ -97,9 +97,10 @@
     </div>
 
     {{-- 説明。押すと書式付きのエディタになり、外へフォーカスが出ると保存する（resources/js/rich-text.js の richDescription） --}}
+    {{-- 文中の URL はリンクにして出す。リンクを押したときは編集を始めない --}}
     <div x-data="richDescription(@js($task->description ?? ''))" @focusout="focusout($event)" class="mt-2">
         <div x-show="! editing" role="button" tabindex="0" aria-label="説明を編集"
-             @click="start()" @keydown.enter.prevent="start()"
+             @click="$event.target.closest('a') || start()" @keydown.enter.prevent="start()"
              class="block w-full cursor-text break-words rounded-md text-left text-sm {{ $task->description ? 'text-slate-700' : 'text-slate-500 hover:text-slate-700' }}">
             @if ($task->description)
                 <div class="rich-text">{{ $task->descriptionHtml() }}</div>

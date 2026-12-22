@@ -212,7 +212,7 @@ class Task extends Model
 
     public function descriptionHtml(): HtmlString
     {
-        return new HtmlString(RichText::render($this->description));
+        return new HtmlString(RichText::render($this->description, links: true));
     }
 
     /**

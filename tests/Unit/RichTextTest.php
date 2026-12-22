@@ -61,4 +61,50 @@ class RichTextTest extends TestCase
             RichText::render('<p><strong>@名前 さん</strong></p>', ['@名前' => '<mark>@名前</mark>']),
         );
     }
+
+    public function test_URLはリンクにする指定のときだけリンクになる(): void
+    {
+        $html = '<p>資料は https://example.com/docs?a=1&b=2 にあります</p>';
+
+        $this->assertSame(
+            '<p>資料は <a href="https://example.com/docs?a=1&amp;b=2" target="_blank" rel="noopener noreferrer">https://example.com/docs?a=1&amp;b=2</a> にあります</p>',
+            RichText::render($html, links: true),
+        );
+        $this->assertSame('<p>資料は https://example.com/docs?a=1&amp;b=2 にあります</p>', RichText::render($html));
+    }
+
+    public function test_日本語や句読点が続いてもURLの部分だけをリンクにする(): void
+    {
+        $cases = [
+            '<p>https://example.com/pageを見て</p>' => 'https://example.com/page',
+            '<p>こちら（https://example.com/a）</p>' => 'https://example.com/a',
+            '<p>See https://example.com/a.</p>' => 'https://example.com/a',
+            '<p>(https://example.com/a)</p>' => 'https://example.com/a',
+            '<p>https://ja.wikipedia.org/wiki/Foo_(bar)</p>' => 'https://ja.wikipedia.org/wiki/Foo_(bar)',
+        ];
+
+        foreach ($cases as $html => $url) {
+            $this->assertStringContainsString('<a href="'.$url.'" ', RichText::render($html, links: true), $html);
+            $this->assertSame(1, substr_count(RichText::render($html, links: true), '<a '), $html);
+        }
+    }
+
+    public function test_リンクにしないもの(): void
+    {
+        foreach (['<p>https:// だけ</p>', '<p>javascript:alert(1)</p>', '<p>ftp://example.com</p>', '<p>example.com</p>'] as $html) {
+            $this->assertStringNotContainsString('<a ', RichText::render($html, links: true), $html);
+        }
+    }
+
+    public function test_書式の中のURLもリンクにし_保存した本文のリンクのタグは使わない(): void
+    {
+        $this->assertSame(
+            '<p><strong>見て <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a></strong></p>',
+            RichText::render('<p><strong>見て https://example.com</strong></p>', links: true),
+        );
+
+        // エディタ以外から送られたリンクは、行き先を捨てて文字だけにする
+        $this->assertSame('<p>ここ</p>', RichText::render('<p><a href="javascript:alert(1)">ここ</a></p>', links: true));
+        $this->assertSame('<p>ここ</p>', RichText::sanitize('<p><a href="https://evil.example">ここ</a></p>'));
+    }
 }
