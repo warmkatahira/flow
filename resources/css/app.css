@@ -237,7 +237,7 @@ html[data-sidebar-moving] .sidebar-wave {
  * カードは白い付箋にして、上にテープを貼る（傾けるのは試してやめた）
  * リストに style="--lc: 色" を置いて使う。リストの色は、見出しの下線・「タスクを追加」・番号の文字にだけ出す
  *
- * リストの色は淡い色を並べている（App\Enums\ListColor::pale）。帯と点線（--lc-line）と文字（--lc-ink）は、
+ * リストの色は淡い色を並べている（App\Enums\ListColor::pale）。タブと点線（--lc-line）と文字（--lc-ink）は、
  * 同じ色相で暗く鮮やかにした色にして、淡い色でも見えるようにする。
  * 白い付箋は地の色に埋もれやすいので、細い枠（--note-edge）を影で描き、テープは少し濃くする（--note-tape）
  */
@@ -256,12 +256,37 @@ html[data-sidebar-moving] .sidebar-wave {
     background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-slate-400) 45%, transparent) 1px, transparent 0);
     background-size: 18px 18px;
 }
-/* リストの枠。上の端にリストの色の帯を通し、薄い灰色の面で点の地と分ける（帯は背景で描くので角丸に沿う） */
+/* リストの枠。薄い灰色の面で点の地と分け、上の線と左上のタブをリストの色にする（ファイルのインデックス） */
 .note-list {
     border: 1px solid var(--color-slate-300);
-    border-top: 0;
-    border-radius: 8px;
-    background: linear-gradient(var(--lc-line) 0 7px, var(--note-list-bg) 7px) border-box;
+    border-top: 3px solid var(--lc-line);
+    border-radius: 0 8px 8px 8px;
+    background-color: var(--note-list-bg);
+}
+.note-list-head {
+    position: relative;
+}
+/*
+ * 件数を入れたタブ。リストの上へ 23px 出す（ボードの端で切れないよう、.note-board に余白を取っている）
+ * 見出しの一部なので、タブを掴んでもリストを動かせる。数字は resources/js/app.js の x-board が書き換えるので「件」は CSS で足す
+ */
+.note-list-tab {
+    position: absolute;
+    left: -9px;
+    top: -38px;
+    min-width: 72px;
+    height: 24px;
+    padding: 0 14px;
+    border-radius: 9px 9px 0 0;
+    background-color: var(--lc-line);
+    color: white;
+    font-size: 12px;
+    line-height: 25px;
+    text-align: center;
+    text-shadow: 0 1px 1px rgb(15 23 42 / 0.4);
+}
+.note-list-tab::after {
+    content: ' 件';
 }
 .note-list-add {
     border: 1.5px dashed var(--lc-line);

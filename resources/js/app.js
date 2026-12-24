@@ -642,9 +642,15 @@ Alpine.data('boardMenu', () => ({
         }
 
         this.$nextTick(() => {
+            if (! this.menuOpen) {
+                return;
+            }
+
             const { panel } = this.$refs;
             const trigger = this.$refs.trigger.getBoundingClientRect();
 
+            // x-show が表示するより先にここへ来ることがある。隠れたままだと幅が 0 になり、右へずれて出る
+            panel.style.removeProperty('display');
             panel.style.left = `${Math.max(8, trigger.right - panel.offsetWidth)}px`;
             panel.style.top = `${Math.max(8, Math.min(trigger.bottom + 4, window.innerHeight - panel.offsetHeight - 8))}px`;
         });
