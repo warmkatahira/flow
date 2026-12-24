@@ -113,7 +113,7 @@
               class="rounded-lg border border-slate-300 bg-white focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/30">
             @csrf
             @method('PUT')
-            <input type="hidden" name="description" x-ref="input">
+            <input autocomplete="off" type="hidden" name="description" x-ref="input">
 
             <div class="border-b border-slate-200 px-1.5 py-1">
                 @include('projects.partials.rich-text-toolbar')
@@ -396,9 +396,9 @@
           :class="dragging > 0 ? 'border-sky-500 ring-2 ring-sky-500/30' : 'border-slate-300'"
           class="relative rounded-xl border focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/30">
         @csrf
-        <input type="hidden" name="body" x-ref="input">
-        <input type="file" name="attachments[]" x-ref="files" multiple class="hidden" tabindex="-1" aria-hidden="true">
-        <input type="file" x-ref="picker" multiple class="hidden" @change="addFiles($event.target.files); $event.target.value = ''">
+        <input autocomplete="off" type="hidden" name="body" x-ref="input">
+        <input autocomplete="off" type="file" name="attachments[]" x-ref="files" multiple class="hidden" tabindex="-1" aria-hidden="true">
+        <input autocomplete="off" type="file" x-ref="picker" multiple class="hidden" @change="addFiles($event.target.files); $event.target.value = ''">
 
         {{-- ドラッグ中の受け皿 --}}
         <div x-show="dragging > 0" x-cloak
@@ -501,7 +501,7 @@
                               class="relative mt-1.5 rounded-xl border border-slate-300 focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/30">
                             @csrf
                             @method('PUT')
-                            <input type="hidden" name="body" x-ref="input">
+                            <input autocomplete="off" type="hidden" name="body" x-ref="input">
 
                             <div class="border-b border-slate-200 px-1.5 py-1">
                                 @include('projects.partials.rich-text-toolbar')

@@ -63,7 +63,7 @@
                 @csrf
                 @method('PUT')
                 <template x-for="id in selected" :key="id">
-                    <input type="hidden" name="labels[]" :value="id">
+                    <input autocomplete="off" type="hidden" name="labels[]" :value="id">
                 </template>
                 <p class="text-xs text-sky-600">タグ選択数 <span x-text="selected.length"></span>/{{ Label::MAX_PER_TASK }}</p>
                 <button type="submit" class="rounded-lg bg-sky-50 px-6 py-1.5 text-sm text-sky-600 transition hover:bg-sky-100">保存</button>
@@ -76,7 +76,7 @@
 
             <form data-task-form autocomplete="off" method="POST" :action="form.action" class="mt-3 space-y-4">
                 @csrf
-                <input type="hidden" name="_method" :value="form.method">
+                <input autocomplete="off" type="hidden" name="_method" :value="form.method">
 
                 <div>
                     <label for="label-name" class="block text-sm text-slate-600">タグ名</label>

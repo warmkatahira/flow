@@ -64,7 +64,7 @@
 
                     <div>
                         <label for="title" class="{{ $labelClass }}">タイトル</label>
-                        <input id="title" type="text" name="title" value="{{ $value('title') }}" required maxlength="255" class="{{ $inputClass }}">
+                        <input autocomplete="off" id="title" type="text" name="title" value="{{ $value('title') }}" required maxlength="255" class="{{ $inputClass }}">
                         <p class="mt-1.5 text-xs text-slate-500">
                             作る日を入れられます:
                             @foreach (RecurringTask::PLACEHOLDERS as $placeholder)
@@ -77,7 +77,7 @@
 
                     <div x-data="richField(@js($value('description') ?? ''))">
                         <span class="{{ $labelClass }}">説明</span>
-                        <input type="hidden" name="description" x-ref="input" value="{{ $value('description') }}">
+                        <input autocomplete="off" type="hidden" name="description" x-ref="input" value="{{ $value('description') }}">
                         <div class="mt-1.5 rounded-lg border border-slate-300 focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/30">
                             <div class="border-b border-slate-200 px-1.5 py-1">
                                 @include('projects.partials.rich-text-toolbar')
@@ -103,7 +103,7 @@
                             <label for="due_days" class="{{ $labelClass }}">期限</label>
                             <div class="mt-1.5 flex items-center gap-2 text-sm text-slate-600">
                                 作った日から
-                                <input id="due_days" type="number" name="due_days" value="{{ $value('due_days') }}" min="0" max="365" inputmode="numeric"
+                                <input autocomplete="off" id="due_days" type="number" name="due_days" value="{{ $value('due_days') }}" min="0" max="365" inputmode="numeric"
                                        class="{{ $smallInputClass }} w-20">
                                 日後
                             </div>
@@ -117,7 +117,7 @@
                         <div class="mt-1.5 flex flex-wrap gap-2">
                             @forelse ($labels as $label)
                                 <label class="{{ $chipClass }}">
-                                    <input type="checkbox" name="label_ids[]" value="{{ $label->id }}" @checked(in_array($label->id, $ids('label_ids'), true)) class="sr-only">
+                                    <input autocomplete="off" type="checkbox" name="label_ids[]" value="{{ $label->id }}" @checked(in_array($label->id, $ids('label_ids'), true)) class="sr-only">
                                     <span class="h-2.5 w-2.5 rounded-full" style="background-color: {{ $label->color }}"></span>
                                     {{ $label->name }}
                                 </label>
@@ -133,7 +133,7 @@
                             <div class="mt-1.5 flex flex-wrap gap-2">
                                 @foreach ($members as $member)
                                     <label class="{{ $chipClass }} pl-1.5">
-                                        <input type="checkbox" name="{{ $key }}[]" value="{{ $member->id }}" @checked(in_array($member->id, $ids($key), true)) class="sr-only">
+                                        <input autocomplete="off" type="checkbox" name="{{ $key }}[]" value="{{ $member->id }}" @checked(in_array($member->id, $ids($key), true)) class="sr-only">
                                         <x-user-avatar :user="$member" size="xxs" />
                                         {{ $member->name }}
                                     </label>
@@ -152,7 +152,7 @@
                             <template x-for="(checklist, c) in checklists" :key="c">
                                 <div data-checklist class="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
                                     <div class="flex items-center gap-2">
-                                        <input type="text" :name="`checklists[${c}][title]`" x-model="checklist.title" required maxlength="255" placeholder="チェックリストの名前"
+                                        <input autocomplete="off" type="text" :name="`checklists[${c}][title]`" x-model="checklist.title" required maxlength="255" placeholder="チェックリストの名前"
                                                class="{{ $smallInputClass }} min-w-0 flex-1 bg-white">
                                         <button type="button" @click="checklists.splice(c, 1)" class="rounded-lg px-2 py-1 text-xs text-rose-600 hover:bg-rose-50">削除</button>
                                     </div>
@@ -201,7 +201,7 @@
                         <div x-show="frequency === 'weekly'" x-cloak class="flex flex-wrap gap-1.5" role="group" aria-label="曜日">
                             @foreach ($weekdayNames as $day => $name)
                                 <label class="{{ $chipClass }} h-9 w-9 justify-center px-0">
-                                    <input type="checkbox" name="weekdays[]" value="{{ $day }}" @checked(in_array($day, $ids('weekdays'), true))
+                                    <input autocomplete="off" type="checkbox" name="weekdays[]" value="{{ $day }}" @checked(in_array($day, $ids('weekdays'), true))
                                            :disabled="frequency !== 'weekly'" class="sr-only">
                                     {{ $name }}
                                 </label>
@@ -249,7 +249,7 @@
                         <div class="mt-1.5 flex flex-wrap gap-2">
                             @foreach (HolidayRule::cases() as $rule)
                                 <label class="{{ $chipClass }}" @if ($rule->shifts()) x-show="canShift" @endif>
-                                    <input type="radio" name="holiday_rule" value="{{ $rule->value }}" x-model="holidayRule" class="sr-only">
+                                    <input autocomplete="off" type="radio" name="holiday_rule" value="{{ $rule->value }}" x-model="holidayRule" class="sr-only">
                                     {{ $rule->label() }}
                                 </label>
                             @endforeach
@@ -261,12 +261,12 @@
                     <div class="grid gap-5 sm:grid-cols-2">
                         <div>
                             <label for="starts_on" class="{{ $labelClass }}">作り始める日</label>
-                            <input id="starts_on" type="date" name="starts_on" value="{{ old('starts_on', $recurring->starts_on?->format('Y-m-d')) }}" required class="{{ $inputClass }}">
+                            <input autocomplete="off" id="starts_on" type="date" name="starts_on" value="{{ old('starts_on', $recurring->starts_on?->format('Y-m-d')) }}" required class="{{ $inputClass }}">
                             <x-input-error :messages="$errors->get('starts_on')" class="mt-1.5" />
                         </div>
                         <div>
                             <label for="ends_on" class="{{ $labelClass }}">終わる日（任意）</label>
-                            <input id="ends_on" type="date" name="ends_on" value="{{ old('ends_on', $recurring->ends_on?->format('Y-m-d')) }}" class="{{ $inputClass }}">
+                            <input autocomplete="off" id="ends_on" type="date" name="ends_on" value="{{ old('ends_on', $recurring->ends_on?->format('Y-m-d')) }}" class="{{ $inputClass }}">
                             <p class="mt-1.5 text-xs text-slate-500">空なら、一時停止か削除をするまで続けます。</p>
                             <x-input-error :messages="$errors->get('ends_on')" class="mt-1.5" />
                         </div>

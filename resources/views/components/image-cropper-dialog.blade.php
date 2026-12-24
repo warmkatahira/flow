@@ -26,7 +26,7 @@
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M1 5.25A2.25 2.25 0 013.25 3h13.5A2.25 2.25 0 0119 5.25v9.5A2.25 2.25 0 0116.75 17H3.25A2.25 2.25 0 011 14.75v-9.5zm1.5 5.81v3.69c0 .414.336.75.75.75h13.5a.75.75 0 00.75-.75v-2.69l-2.22-2.219a.75.75 0 00-1.06 0l-1.91 1.909.47.47a.75.75 0 11-1.06 1.06L6.53 8.091a.75.75 0 00-1.06 0l-2.97 2.97zM12 7a1 1 0 11-2 0 1 1 0 012 0z" />
                 </svg>
             </button>
-            <input type="range" min="0" max="100" step="1" :value="zoom" @input="zoomTo($event.target.value)" aria-label="大きさ"
+            <input autocomplete="off" type="range" min="0" max="100" step="1" :value="zoom" @input="zoomTo($event.target.value)" aria-label="大きさ"
                    class="h-1.5 flex-1 cursor-pointer accent-sky-500">
             <button type="button" @click="zoomTo(zoom + 10)" aria-label="大きくする" class="rounded p-0.5 transition hover:text-slate-700">
                 <svg class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

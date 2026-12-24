@@ -110,7 +110,7 @@
                    class="block w-full rounded-lg border-slate-300 py-1.5 pl-9 text-sm shadow-sm focus:border-sky-500 focus:ring-sky-500">
         </div>
         <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-600">
-            <input type="checkbox" x-model="onlySelected" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+            <input autocomplete="off" type="checkbox" x-model="onlySelected" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500">
             選択中のみ表示
         </label>
         <span class="text-xs text-slate-500"><span x-text="count">{{ $members->where('checked', true)->count() }}</span>人を選択中</span>

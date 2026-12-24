@@ -28,9 +28,9 @@
             @isset($toast['url'])
                 <form autocomplete="off" method="POST" action="{{ $toast['url'] }}" class="shrink-0">
                     @csrf
-                    <input type="hidden" name="undo" value="1">
+                    <input autocomplete="off" type="hidden" name="undo" value="1">
                     @foreach ($toast['ids'] ?? [] as $id)
-                        <input type="hidden" name="ids[]" value="{{ $id }}">
+                        <input autocomplete="off" type="hidden" name="ids[]" value="{{ $id }}">
                     @endforeach
                     <button type="submit" class="rounded-lg bg-white px-5 py-1.5 text-sky-600 transition hover:bg-sky-50">キャンセル</button>
                 </form>

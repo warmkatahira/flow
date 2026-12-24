@@ -4,8 +4,8 @@
     <form data-task-form autocomplete="off" method="POST" action="{{ $action }}" class="relative p-6">
         @csrf
         @method('PUT')
-        <input type="hidden" name="started_on" :value="start ?? ''">
-        <input type="hidden" name="ended_on" :value="end ?? ''">
+        <input autocomplete="off" type="hidden" name="started_on" :value="start ?? ''">
+        <input autocomplete="off" type="hidden" name="ended_on" :value="end ?? ''">
 
         <h3 class="text-center text-sm text-slate-700">{{ $heading }}</h3>
 

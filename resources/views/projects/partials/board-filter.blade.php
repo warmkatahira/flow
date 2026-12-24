@@ -98,7 +98,7 @@
               data-archive-confirm="完了のタスク" :data-name="`${ids.length}件`" data-note="アーカイブタブから元に戻せます。">
             @csrf
             <template x-for="id in ids" :key="id">
-                <input type="hidden" name="ids[]" :value="id">
+                <input autocomplete="off" type="hidden" name="ids[]" :value="id">
             </template>
             <button type="submit" :disabled="ids.length === 0"
                     :title="ids.length === 0 ? '画面に出ている完了のタスクはありません' : `画面に出ている完了のタスク ${ids.length}件をアーカイブ`"
