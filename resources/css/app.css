@@ -237,13 +237,14 @@ html[data-sidebar-moving] .sidebar-wave {
  * カードは白い付箋にして、上にテープを貼る（傾けるのは試してやめた）
  * リストに style="--lc: 色" を置いて使う。リストの色は、見出しの下線・「タスクを追加」・番号の文字にだけ出す
  *
- * リストの色は淡い色を並べている（App\Enums\ListColor::pale）。下線（--lc-line）と文字（--lc-ink）は、
+ * リストの色は淡い色を並べている（App\Enums\ListColor::pale）。帯と点線（--lc-line）と文字（--lc-ink）は、
  * 同じ色相で暗く鮮やかにした色にして、淡い色でも見えるようにする。
  * 白い付箋は地の色に埋もれやすいので、細い枠（--note-edge）を影で描き、テープは少し濃くする（--note-tape）
  */
 :root {
     --note-paper: white;
     --note-edge: rgb(15 23 42 / 0.1);
+    --note-list-bg: color-mix(in oklab, var(--color-slate-200) 65%, var(--color-slate-100));
     --note-tape: rgb(203 213 225 / 0.6);
 }
 [style*='--lc'] {
@@ -255,8 +256,12 @@ html[data-sidebar-moving] .sidebar-wave {
     background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-slate-400) 45%, transparent) 1px, transparent 0);
     background-size: 18px 18px;
 }
-.note-list-head {
-    border-bottom: 2px solid var(--lc-line);
+/* リストの枠。上の端にリストの色の帯を通し、薄い灰色の面で点の地と分ける（帯は背景で描くので角丸に沿う） */
+.note-list {
+    border: 1px solid var(--color-slate-300);
+    border-top: 0;
+    border-radius: 8px;
+    background: linear-gradient(var(--lc-line) 0 7px, var(--note-list-bg) 7px) border-box;
 }
 .note-list-add {
     border: 1.5px dashed var(--lc-line);
@@ -373,10 +378,10 @@ html[data-sidebar-moving] .sidebar-wave {
     width: 0;
     height: 0;
     border-top-left-radius: 4px;
-    /* 右下の半分はボードの色（めくれて見えた下地）、左上の半分は付箋の裏 */
+    /* 右下の半分はリストの面の色（めくれて見えた下地）、左上の半分は付箋の裏 */
     background: linear-gradient(
         315deg,
-        var(--color-slate-100) 0 50%,
+        var(--note-list-bg) 0 50%,
         color-mix(in oklab, var(--note-paper) 72%, var(--color-slate-900)) 50% 52%,
         var(--color-slate-200) 54%,
         var(--color-slate-50)

@@ -5,12 +5,12 @@
 @php
     $taskUrl ??= null;
 @endphp
-<div class="note-board flex min-h-0 flex-1 gap-6 overflow-x-auto pb-3 pr-4 sm:pr-6 lg:pr-8 [scrollbar-color:var(--color-slate-300)_transparent] [scrollbar-width:thin]" x-drag-scroll>
+<div class="note-board flex min-h-0 flex-1 gap-4 overflow-x-auto pb-3 pr-4 sm:pr-6 lg:pr-8 [scrollbar-color:var(--color-slate-300)_transparent] [scrollbar-width:thin]" x-drag-scroll>
     @forelse ($project->taskLists as $list)
         {{-- 見た目はボードと同じ付箋（resources/css/app.css の .note-board） --}}
-        <section style="--lc: {{ $list->color }}" class="flex min-h-0 w-72 shrink-0 flex-col">
+        <section style="--lc: {{ $list->color }}" class="note-list flex min-h-0 w-72 shrink-0 flex-col pt-3.5">
             <div class="shrink-0 px-2">
-                <div class="note-list-head flex items-center gap-1.5 px-0.5 pb-1.5 pt-0.5">
+                <div class="note-list-head flex items-center gap-1.5 px-0.5">
                     <span class="min-w-0 truncate text-[15px] text-slate-900">{{ $list->name }}</span>
                     <span class="shrink-0 text-xs text-slate-500">{{ $list->tasks->count() }}</span>
                 </div>

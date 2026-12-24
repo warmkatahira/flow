@@ -12,7 +12,7 @@
     リストは画面の下まで伸ばし、タスクが多いときはリストの中でスクロールする
     見た目は付箋（resources/css/app.css の .note-board）。ボードは点の打たれたホワイトボードにする
 --}}
-<div class="note-board flex min-h-0 flex-1 gap-6 overflow-x-auto pb-3 pr-4 sm:pr-6 lg:pr-8 [scrollbar-color:var(--color-slate-300)_transparent] [scrollbar-width:thin]"
+<div class="note-board flex min-h-0 flex-1 gap-4 overflow-x-auto pb-3 pr-4 sm:pr-6 lg:pr-8 [scrollbar-color:var(--color-slate-300)_transparent] [scrollbar-width:thin]"
      x-drag-scroll
      x-board="{
         tasksUrl: @js(route('tasks.reorder', $project)),
@@ -20,12 +20,12 @@
         archiveUrl: @js(route('tasks.archive-many', $project)),
      }">
     @foreach ($project->taskLists as $list)
-        {{-- リストは面を持たず、見出しの下線をリストの色にする --}}
+        {{-- リストは枠と薄い灰色の面で囲み、上の端の帯をリストの色にする（.note-list） --}}
         <section data-list-id="{{ $list->id }}" x-data="{ adding: false }" style="--lc: {{ $list->color }}"
-                 class="flex min-h-0 w-72 shrink-0 flex-col">
+                 class="note-list flex min-h-0 w-72 shrink-0 flex-col pt-3.5">
             {{-- 見出し。ここを掴んでリストを動かす --}}
             <div class="shrink-0 px-2">
-                <div data-list-handle class="note-list-head flex cursor-grab items-center gap-1.5 px-0.5 pb-1.5 pt-0.5">
+                <div data-list-handle class="note-list-head flex cursor-grab items-center gap-1.5 px-0.5">
                     <span class="min-w-0 truncate text-[15px] text-slate-900">{{ $list->name }}</span>
                     <span data-list-count class="shrink-0 text-xs text-slate-500">{{ $list->tasks->count() }}</span>
 
