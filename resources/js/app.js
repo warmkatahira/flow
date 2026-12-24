@@ -1130,6 +1130,64 @@ Alpine.data('blurEdit', (saved) => ({
 }));
 
 /**
+ * チェックリストの項目名の入力（追加と編集。x-ref="itemName" の textarea を持つ）
+ *
+ * Enter のほか、入力欄の外へフォーカスが出ても保存する。空のまま、または変えていなければ送らない。Esc で取り消す。
+ */
+Alpine.data('checklistItemInput', () => ({
+    editing: false,
+    // 送ったあとの差し替えでも入力欄からフォーカスが外れるので、同じ内容を二重に送らないよう覚えておく
+    sent: false,
+
+    start() {
+        this.sent = false;
+        this.editing = true;
+        this.$nextTick(() => this.$refs.itemName.select());
+    },
+
+    focusout(event) {
+        const input = this.$refs.itemName;
+
+        // 保存・やめるのボタンへ移っただけのときと、別のウィンドウへ切り替えただけのときは続ける
+        if (this.sent || input.form.contains(event.relatedTarget) || document.activeElement === event.target) {
+            return;
+        }
+
+        const original = input.defaultValue.trim();
+        const value = input.value.trim();
+
+        // 追加の欄は元が空なので、空のときもここで終わる
+        if (value === original || value === '') {
+            this.cancel();
+
+            return;
+        }
+
+        this.editing = false;
+        input.form.requestSubmit();
+    },
+
+    cancel() {
+        const input = this.$refs.itemName;
+
+        input.value = input.defaultValue;
+        this.editing = false;
+        input.dispatchEvent(new Event('input'));
+    },
+
+    // 変換の取り消しの Esc では何もしない。追加の欄が空なら、ふつうの Esc としてダイアログを閉じる
+    escape(event) {
+        if (event.isComposing || event.keyCode === 229 || (! this.editing && this.$refs.itemName.value === '')) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+        this.cancel();
+    },
+}));
+
+/**
  * プロジェクトのカレンダー（resources/views/projects/partials/calendar.blade.php）
  *
  * 2つの表示を切り替えられる（選んだ表示はブラウザに覚えておく）。
@@ -1978,12 +2036,25 @@ Alpine.data('taskSearch', (url) => ({
  * 中身はサーバーが組み立てる。data-task-form の送信は画面遷移させず、返ってきた中身で差し替える。
  * 閉じたら、変更があればボードを取り直す。
  */
+// マウスを押してから離すまでの間に中身を差し替えると、押したボタンが消えてクリックが届かない。離すまで待つために覚えておく
+let pointerPressed = false;
+
+window.addEventListener('pointerdown', () => { pointerPressed = true; }, true);
+['pointerup', 'pointercancel', 'dragend'].forEach((name) => window.addEventListener(name, () => { pointerPressed = false; }, true));
+
+const pointerReleased = () => new Promise((resolve) => {
+    const check = () => (pointerPressed ? setTimeout(check, 20) : setTimeout(resolve));
+
+    check();
+});
+
 Alpine.data('taskDialog', (openUrl) => ({
     url: null,
     error: '',
     changed: false,
     labelDraft: null,
     pressedOutside: false,
+    sending: Promise.resolve(),
 
     init() {
         if (openUrl) {
@@ -2049,7 +2120,7 @@ Alpine.data('taskDialog', (openUrl) => ({
         }
     },
 
-    async submit(event) {
+    submit(event) {
         const form = event.target.closest('[data-task-form]');
 
         if (! form || event.defaultPrevented) {
@@ -2057,6 +2128,16 @@ Alpine.data('taskDialog', (openUrl) => ({
         }
 
         event.preventDefault();
+
+        // 外を押して保存したときは、押した先の送信も続けて来る。古い中身で上書きしないよう、来た順に1つずつ送る
+        const body = new FormData(form, event.submitter);
+
+        this.sending = this.sending.then(() => this.send(form, body)).catch(() => {
+            this.error = '保存できませんでした。画面を読み込み直してください。';
+        });
+    },
+
+    async send(form, body) {
         this.error = '';
 
         const response = await fetch(form.action, {
@@ -2065,7 +2146,7 @@ Alpine.data('taskDialog', (openUrl) => ({
                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
                 Accept: 'application/json',
             },
-            body: new FormData(form, event.submitter),
+            body,
         });
 
         if (response.status === 422) {
@@ -2082,16 +2163,39 @@ Alpine.data('taskDialog', (openUrl) => ({
             return;
         }
 
+        const html = await response.text();
+
+        await pointerReleased();
+
+        // 待っている間に別の項目を書き始めていたら、差し替えたあとに続きから書けるようにする
+        const active = this.$refs.body.contains(document.activeElement) ? document.activeElement : null;
+        const resume = active?.matches('[data-resume]') && active.form !== form ? { id: active.id, value: active.value } : null;
+        const refocus = form.contains(active) ? form.dataset.refocus : null;
+
         this.changed = true;
-        this.$refs.body.innerHTML = await response.text();
+        this.$refs.body.innerHTML = html;
 
         // 閉じるボタンを押してフォーカスが外れたときは、保存が終わる前に閉じている
         if (! this.$refs.dialog.open) {
             this.closed();
         }
 
-        if (form.dataset.refocus) {
-            this.$refs.body.querySelector(form.dataset.refocus)?.focus();
+        if (refocus) {
+            this.$refs.body.querySelector(refocus)?.focus();
+        }
+
+        if (resume) {
+            await this.$nextTick();
+
+            const input = document.getElementById(resume.id);
+
+            input?.dispatchEvent(new CustomEvent('resume-edit', { bubbles: true }));
+            await this.$nextTick();
+
+            if (input) {
+                input.value = resume.value;
+                input.focus();
+            }
         }
     },
 }));
