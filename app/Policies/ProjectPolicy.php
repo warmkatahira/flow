@@ -17,7 +17,7 @@ use Illuminate\Auth\Access\Response;
  * プロジェクトに対しては素通りするようにしてある。
  * （システム管理者が全員の My Project を見る画面は、このポリシーを通さない閲覧専用の別の入口）
  *
- * My Project（本人専用）はアーカイブも削除もできない。参加者も変えられない（更新では無視する）。
+ * My Project（本人専用）はアーカイブも削除も複製もできない。参加者も変えられない（更新では無視する）。
  */
 class ProjectPolicy
 {
@@ -87,6 +87,22 @@ class ProjectPolicy
         return $project->isOwner($user)
             ? Response::allow()
             : Response::deny('プロジェクトをアーカイブできるのはオーナーだけです。');
+    }
+
+    /**
+     * 複製できるか（設定画面から行うので、編集できる人だけ。My Project は1人1つなので複製しない）
+     */
+    public function duplicate(User $user, Project $project): Response
+    {
+        $update = $this->update($user, $project);
+
+        if ($update->denied()) {
+            return $update;
+        }
+
+        return $project->isPersonal()
+            ? Response::deny('My Project は複製できません。')
+            : Response::allow();
     }
 
     /**

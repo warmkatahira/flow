@@ -7,6 +7,7 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Profile\PasswordController;
 use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Project\ProjectController;
+use App\Http\Controllers\Project\ProjectDuplicateController;
 use App\Http\Controllers\Project\ProjectFavoriteController;
 use App\Http\Controllers\Project\ProjectGroupAssignmentController;
 use App\Http\Controllers\Project\ProjectGroupController;
@@ -71,6 +72,7 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsurePasswordIsChanged::c
     Route::get('projects/{project}/board', [ProjectController::class, 'board'])->name('projects.board');
     Route::post('projects/{project}/archive', [ProjectController::class, 'archive'])->name('projects.archive');
     Route::post('projects/{project}/unarchive', [ProjectController::class, 'unarchive'])->name('projects.unarchive');
+    Route::post('projects/{project}/duplicate', ProjectDuplicateController::class)->name('projects.duplicate');
     Route::post('projects/{project}/favorite', ProjectFavoriteController::class)->name('projects.favorite');
     // 自分のダッシュボードでの分類なので、参加者なら誰でも変えられる
     Route::put('projects/{project}/group', ProjectGroupAssignmentController::class)->name('projects.group.update');

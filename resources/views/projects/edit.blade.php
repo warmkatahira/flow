@@ -13,8 +13,10 @@
             </form>
         </div>
 
-        {{-- My Project はアーカイブできない --}}
+        {{-- My Project は複製もアーカイブもできない --}}
         @unless ($project->isPersonal())
+        @include('projects.partials.duplicate-dialog')
+
         <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-6 py-5">
             <h2 class="text-sm text-amber-800">プロジェクトをアーカイブ</h2>
             <p class="mt-1 text-xs text-amber-700">
