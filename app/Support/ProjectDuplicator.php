@@ -7,16 +7,20 @@ use App\Enums\ProjectRole;
 use App\Enums\TaskStatus;
 use App\Models\Project;
 use App\Models\Task;
+use App\Models\TaskComment;
+use App\Models\TaskCommentAttachment;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
+use Throwable;
 
 /**
  * プロジェクトを、選んだ範囲だけ写して複製する
  *
- * コメント・添付・フォローと、アーカイブ済みのリスト・タスクは写さない。
+ * 写しても通知は送らない。メンションの記録は、ベルの一覧に同じものが二重に並ぶので写さない（本文の文字は残る）。
  */
 class ProjectDuplicator
 {
@@ -29,6 +33,9 @@ class ProjectDuplicator
 
     /** @var array<int, int> */
     private array $listIds = [];
+
+    /** @var list<array{0: string, 1: string}> 写したファイルの [ディスク, パス]。失敗したときに消す */
+    private array $copiedFiles = [];
 
     /** @var Collection<int, int> 複製先の参加者 */
     private Collection $participants;
@@ -43,6 +50,20 @@ class ProjectDuplicator
     ) {}
 
     public function duplicate(string $name): Project
+    {
+        try {
+            return $this->copyProject($name);
+        } catch (Throwable $e) {
+            // DB は巻き戻るが、写したファイルは残ってしまうので消す
+            foreach ($this->copiedFiles as [$disk, $path]) {
+                Storage::disk($disk)->delete($path);
+            }
+
+            throw $e;
+        }
+    }
+
+    private function copyProject(string $name): Project
     {
         return DB::transaction(function () use ($name) {
             $copy = Project::create(['name' => $name]);
@@ -59,7 +80,6 @@ class ProjectDuplicator
                 $this->copyRecurringTasks($copy);
             }
 
-            // 途中で失敗したときに画像だけ残らないよう、最後に写す
             $copy->update(['icon_path' => $this->copyIcon()]);
 
             return $copy;
@@ -115,7 +135,7 @@ class ProjectDuplicator
             return;
         }
 
-        foreach ($this->source->taskLists()->active()->get() as $list) {
+        foreach ($this->source->taskLists()->when(! $this->copies(ProjectCopyPart::Archived), fn ($query) => $query->active())->get() as $list) {
             $listCopy = $list->replicate();
             $listCopy->project_id = $copy->getKey();
             $listCopy->save();
@@ -127,13 +147,13 @@ class ProjectDuplicator
     private function copyTasks(Project $copy): void
     {
         $tasks = $this->source->tasks()
-            ->active()
+            ->when(! $this->copies(ProjectCopyPart::Archived), fn ($query) => $query->active())
             ->whereIn('task_list_id', array_keys($this->listIds))
-            ->with(['labels', 'assignees', 'checklists.items'])
+            ->with(['labels', 'assignees', 'followers', 'checklists.items'])
             ->orderBy('number')
             ->get();
 
-        // アーカイブ済みを飛ばして番号が抜けないよう、元の順のまま 1 から振り直す
+        // 写さなかったタスクの分の番号が抜けないよう、元の順のまま 1 から振り直す
         $number = 1;
 
         foreach ($tasks as $task) {
@@ -163,6 +183,14 @@ class ProjectDuplicator
 
             if ($this->copies(ProjectCopyPart::Checklists)) {
                 $this->copyChecklists($task, $taskCopy);
+            }
+
+            if ($this->copies(ProjectCopyPart::Follows)) {
+                $taskCopy->followers()->sync($this->participants->intersect($task->followers->modelKeys()));
+            }
+
+            if ($this->copies(ProjectCopyPart::Comments)) {
+                $this->copyComments($task, $taskCopy);
             }
         }
     }
@@ -197,6 +225,59 @@ class ProjectDuplicator
     }
 
     /**
+     * 投稿者と日時はそのまま写す
+     */
+    private function copyComments(Task $task, Task $taskCopy): void
+    {
+        foreach ($task->comments()->with(['attachments', 'reactions'])->reorder('id')->get() as $comment) {
+            $attachments = $this->copies(ProjectCopyPart::Attachments) ? $comment->attachments : collect();
+
+            // ファイルだけのコメントは、ファイルを写さないと中身が何もなくなる
+            if ($attachments->isEmpty() && trim($comment->bodyText()) === '') {
+                continue;
+            }
+
+            $commentCopy = $comment->replicate();
+            $commentCopy->task_id = $taskCopy->getKey();
+            $commentCopy->created_at = $comment->created_at;
+            $commentCopy->updated_at = $comment->updated_at;
+            $commentCopy->save();
+
+            foreach ($comment->reactions as $reaction) {
+                $reactionCopy = $reaction->replicate();
+                $reactionCopy->task_comment_id = $commentCopy->getKey();
+                $reactionCopy->save();
+            }
+
+            foreach ($attachments as $attachment) {
+                $this->copyAttachment($attachment, $commentCopy);
+            }
+        }
+    }
+
+    /**
+     * 片方を消しても、もう片方で開けるように、ファイルごと写す
+     */
+    private function copyAttachment(TaskCommentAttachment $attachment, TaskComment $commentCopy): void
+    {
+        $attachmentCopy = $attachment->replicate();
+        $attachmentCopy->task_comment_id = $commentCopy->getKey();
+        $attachmentCopy->created_at = $attachment->created_at;
+        $attachmentCopy->updated_at = $attachment->updated_at;
+
+        // 元のファイルがもうないときは、元と同じく「開けない添付」として写す
+        if (Storage::disk(TaskCommentAttachment::DISK)->exists($attachment->path)) {
+            $attachmentCopy->path = $this->copyFile(
+                TaskCommentAttachment::DISK,
+                $attachment->path,
+                TaskCommentAttachment::directoryFor($commentCopy->task_id),
+            );
+        }
+
+        $attachmentCopy->save();
+    }
+
+    /**
      * 両方のプロジェクトで二重にタスクを作らないよう、止めた状態で写す（再開すると、止めていた間の回は飛ばす）
      */
     private function copyRecurringTasks(Project $copy): void
@@ -204,7 +285,7 @@ class ProjectDuplicator
         foreach ($this->source->recurringTasks()->orderBy('id')->get() as $recurring) {
             $recurringCopy = $recurring->replicate();
             $recurringCopy->project_id = $copy->getKey();
-            // アーカイブ済みのリストは写していないので null になり、作るときに先頭のリストへ入る
+            // アーカイブ済みのリストを写していなければ null になり、作るときに先頭のリストへ入る
             $recurringCopy->task_list_id = $this->listIds[$recurring->task_list_id] ?? null;
             $recurringCopy->label_ids = $this->mapLabels($recurring->label_ids ?? []);
             $recurringCopy->assignee_ids = $this->onlyParticipants($recurring->assignee_ids ?? []);
@@ -229,15 +310,28 @@ class ProjectDuplicator
     private function copyIcon(): ?string
     {
         $path = $this->source->icon_path;
-        $disk = Storage::disk('public');
 
-        if (! $path || ! $disk->exists($path)) {
-            return null;
+        return $path && Storage::disk('public')->exists($path)
+            ? $this->copyFile('public', $path, 'project-icons')
+            : null;
+    }
+
+    /**
+     * 同じディスクの $directory に、新しい名前で写す
+     */
+    private function copyFile(string $disk, string $path, string $directory): string
+    {
+        $extension = pathinfo($path, PATHINFO_EXTENSION);
+        $copyPath = $directory.'/'.Str::random(40).($extension === '' ? '' : ".{$extension}");
+
+        // 途中まで書いて失敗したものも消せるよう、写す前に控える
+        $this->copiedFiles[] = [$disk, $copyPath];
+
+        if (! Storage::disk($disk)->copy($path, $copyPath)) {
+            throw new RuntimeException("ファイルを写せませんでした: {$path}");
         }
 
-        $copyPath = 'project-icons/'.Str::random(40).'.'.pathinfo($path, PATHINFO_EXTENSION);
-
-        return $disk->copy($path, $copyPath) ? $copyPath : null;
+        return $copyPath;
     }
 
     /**

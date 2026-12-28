@@ -28,7 +28,7 @@
     </button>
 
     <dialog x-ref="dialog" @click.self="$refs.dialog.close()"
-            class="m-auto w-[calc(100%-2rem)] max-w-xl rounded-2xl bg-white shadow-xl backdrop:bg-slate-900/40">
+            class="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl bg-white shadow-xl backdrop:bg-slate-900/40">
         <form autocomplete="off" method="POST" action="{{ route('projects.duplicate', $project) }}" class="relative space-y-5 p-8"
               @submit="sending = true" @pageshow.window="sending = false">
             @csrf
@@ -52,25 +52,21 @@
 
             <fieldset>
                 <legend class="mb-2 text-sm text-slate-600">複製する範囲</legend>
-                <div class="space-y-0.5 rounded-xl border border-slate-200 p-2">
-                    @foreach ($parts as $part)
-                        <label @class(['relative flex cursor-pointer items-start gap-3 rounded-lg px-3 py-2 transition hover:bg-slate-50', 'ml-8' => $part->isTaskDetail()])
-                               :class="available('{{ $part->value }}') || 'pointer-events-none opacity-40'">
-                            <input autocomplete="off" type="checkbox" name="parts[]" value="{{ $part->value }}" class="peer sr-only"
-                                   :checked="has('{{ $part->value }}')" :disabled="! available('{{ $part->value }}')"
-                                   @change="chosen['{{ $part->value }}'] = $event.target.checked">
-                            <x-check-mark />
-                            <span class="min-w-0">
-                                <span class="block text-sm text-slate-800">{{ $part->label() }}</span>
-                                <span class="block text-xs text-slate-500">{{ $part->description() }}</span>
-                            </span>
-                        </label>
+                {{-- 数が多いので2列に並べ、タスクの中身はタスクの下にまとめる --}}
+                <div class="grid gap-y-0.5 rounded-xl border border-slate-200 p-2 sm:grid-cols-2">
+                    @foreach ($parts->reject->isTaskDetail() as $part)
+                        @include('projects.partials.duplicate-part', ['class' => in_array($part, [ProjectCopyPart::Tasks, ProjectCopyPart::RecurringTasks], true) ? 'sm:col-span-2' : ''])
+
+                        @if ($part === ProjectCopyPart::Tasks)
+                            <div class="ml-8 grid gap-y-0.5 sm:col-span-2 sm:grid-cols-2">
+                                @foreach ($parts->filter->isTaskDetail() as $part)
+                                    @include('projects.partials.duplicate-part', ['class' => ''])
+                                @endforeach
+                            </div>
+                        @endif
                     @endforeach
                 </div>
                 <x-input-error :messages="$errors->duplicate->get('parts.*') ? '複製する範囲を選び直してください。' : null" />
-                <p class="mt-2 text-xs text-slate-500">
-                    コメント・添付ファイル・フォローと、アーカイブ済みのリスト・タスクは複製しません。
-                </p>
             </fieldset>
 
             <div class="flex justify-center gap-6 pt-3">

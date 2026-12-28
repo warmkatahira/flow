@@ -5,10 +5,13 @@ namespace Tests\Feature\Project;
 use App\Enums\HolidayRule;
 use App\Enums\ListColor;
 use App\Enums\ProjectCopyPart;
+use App\Enums\Reaction;
 use App\Enums\RecurrenceFrequency;
 use App\Enums\TaskStatus;
 use App\Models\Project;
 use App\Models\Task;
+use App\Models\TaskComment;
+use App\Models\TaskCommentAttachment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -31,6 +34,7 @@ class ProjectDuplicateTest extends TestCase
         parent::setUp();
 
         Storage::fake('public');
+        Storage::fake(TaskCommentAttachment::DISK);
         Storage::disk('public')->put('project-icons/a.png', 'icon');
 
         $this->owner = User::factory()->create();
@@ -104,9 +108,100 @@ class ProjectDuplicateTest extends TestCase
         return $copy;
     }
 
-    public function test_すべて選ぶとまるごと写る(): void
+    /**
+     * @return list<ProjectCopyPart>
+     */
+    private function allBut(ProjectCopyPart ...$excluded): array
+    {
+        return array_values(array_filter(ProjectCopyPart::cases(), fn ($part) => ! in_array($part, $excluded, true)));
+    }
+
+    private function comment(string $body, ?string $file = null): TaskComment
+    {
+        $comment = $this->task->comments()->make(['body' => $body]);
+        $comment->user_id = $this->member->id;
+        $comment->created_at = '2026-12-01 10:00:00';
+        $comment->updated_at = '2026-12-02 11:00:00';
+        $comment->save();
+
+        if ($file) {
+            $attachment = new TaskCommentAttachment;
+            $attachment->task_comment_id = $comment->id;
+            $attachment->name = $file;
+            $attachment->path = TaskCommentAttachment::directoryFor($this->task->id).'/'.$file;
+            $attachment->mime_type = 'text/plain';
+            $attachment->size = 4;
+            $attachment->save();
+            Storage::disk(TaskCommentAttachment::DISK)->put($attachment->path, '中身');
+        }
+
+        return $comment;
+    }
+
+    public function test_コメントは投稿者と日時とリアクションと添付ごと写り_通知は増えない(): void
+    {
+        $comment = $this->comment('<p>@'.$this->owner->name.' 見て</p>', 'a.txt');
+        $comment->syncMentions($this->project->users);
+        $reaction = $comment->reactions()->make();
+        $reaction->user_id = $this->owner->id;
+        $reaction->emoji = Reaction::cases()[0];
+        $reaction->save();
+        $this->assertSame(1, $this->owner->unreadMentionCount());
+
+        $copy = $this->duplicate($this->allBut(ProjectCopyPart::Archived));
+
+        $written = $copy->tasks()->sole()->comments()->sole();
+        $this->assertSame($comment->fresh()->body, $written->body);
+        $this->assertSame($this->member->id, $written->user_id);
+        $this->assertSame('2026-12-01 10:00:00', $written->created_at->format('Y-m-d H:i:s'));
+        $this->assertSame('2026-12-02 11:00:00', $written->updated_at->format('Y-m-d H:i:s'));
+        $this->assertSame($this->owner->id, $written->reactions()->sole()->user_id);
+        $this->assertSame(1, $this->owner->unreadMentionCount());
+
+        // 元のコメントを消しても、写したほうのファイルは残る
+        $file = $written->attachments()->sole();
+        $this->assertStringStartsWith(TaskCommentAttachment::directoryFor($written->task_id).'/', $file->path);
+        $comment->fresh()->delete();
+        $this->assertSame('中身', Storage::disk(TaskCommentAttachment::DISK)->get($file->path));
+    }
+
+    public function test_添付を写さないときはファイルだけのコメントも写さない(): void
+    {
+        $this->comment('<p>本文あり</p>', 'a.txt');
+        $this->comment('', 'b.txt');
+
+        $copy = $this->duplicate($this->allBut(ProjectCopyPart::Archived, ProjectCopyPart::Attachments));
+
+        $comment = $copy->tasks()->sole()->comments()->sole();
+        $this->assertSame('本文あり', $comment->bodyText());
+        $this->assertSame(0, $comment->attachments()->count());
+    }
+
+    public function test_フォローは参加者も写すときだけ写る(): void
+    {
+        $copy = $this->duplicate($this->allBut(ProjectCopyPart::Archived));
+        $this->assertSame([$this->member->id], $copy->tasks()->sole()->followers->modelKeys());
+        $copy->delete();
+
+        $copy = $this->duplicate($this->allBut(ProjectCopyPart::Archived, ProjectCopyPart::Members));
+        $this->assertCount(0, $copy->tasks()->sole()->followers);
+    }
+
+    public function test_アーカイブ済みはアーカイブしたまま写る(): void
     {
         $copy = $this->duplicate(ProjectCopyPart::cases());
+
+        $this->assertSame(['作業' => false, '隠した' => true], $copy->taskLists->mapWithKeys(fn ($list) => [$list->name => $list->isArchived()])->all());
+        $this->assertSame(
+            ['しまった' => true, '隠したリストの中' => false, '請求' => false],
+            $copy->tasks()->orderBy('number')->get()->mapWithKeys(fn (Task $task) => [$task->title => $task->isArchived()])->all(),
+        );
+        $this->assertSame([1, 2, 3], $copy->tasks()->orderBy('number')->pluck('number')->all());
+    }
+
+    public function test_アーカイブ済み以外をすべて選ぶとボードがまるごと写る(): void
+    {
+        $copy = $this->duplicate($this->allBut(ProjectCopyPart::Archived));
 
         $this->assertEqualsCanonicalizing(
             [$this->owner->id => 'owner', $this->member->id => 'member'],
@@ -123,7 +218,6 @@ class ProjectDuplicateTest extends TestCase
         $this->assertSame($copy->taskLists[0]->id, $task->task_list_id);
         $this->assertSame([$copy->labels[0]->id], $task->labels->modelKeys());
         $this->assertSame([$this->member->id], $task->assignees->modelKeys());
-        $this->assertCount(0, $task->followers);
         $this->assertSame($this->owner->id, $task->created_by);
 
         $item = $task->checklists()->sole()->items()->sole();
@@ -167,6 +261,8 @@ class ProjectDuplicateTest extends TestCase
         $this->assertNull($task->ended_on);
         $this->assertCount(0, $task->labels);
         $this->assertCount(0, $task->assignees);
+        $this->assertCount(0, $task->followers);
+        $this->assertSame(0, $task->comments()->count());
 
         $item = $task->checklists()->sole()->items()->sole();
         $this->assertFalse($item->is_done);
@@ -186,7 +282,7 @@ class ProjectDuplicateTest extends TestCase
     {
         $this->member->forceFill(['is_active' => false])->save();
 
-        $copy = $this->duplicate(ProjectCopyPart::cases());
+        $copy = $this->duplicate($this->allBut(ProjectCopyPart::Archived));
 
         $this->assertSame([$this->owner->id], $copy->users->modelKeys());
         $this->assertCount(0, $copy->tasks()->sole()->assignees);
